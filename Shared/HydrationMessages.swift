@@ -58,7 +58,6 @@ enum HydrationMessages {
         "10/10 hydration queen behavior 👑💧",
         "your plants are literally cheering right now 🪴👏",
         "moisture levels: immaculate 🫧😌",
-        "who is this hydrated goddess?? oh wait it's Maya 💕",
         "sipping like a champion, no soup excuses needed 💧✨",
         "battery charging... cuteness overloading 🔋💖",
         "look at that aqua level going UP 📈🫧",
