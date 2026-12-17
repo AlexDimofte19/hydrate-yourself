@@ -40,7 +40,7 @@ struct WatchContentView: View {
             } label: {
                 HStack(spacing: 4) {
                     Text("💧")
-                    Text("+250 ml")
+                    Text("+200 ml")
                         .font(.system(size: 14, weight: .heavy, design: .rounded))
                 }
                 .foregroundStyle(.white)
@@ -190,10 +190,11 @@ struct WatchContentView: View {
 
     private func shortTeaName(_ tea: TeaItem) -> String {
         switch tea.id {
-        case "herbal": return "Herbal"
-        case "green": return "Green"
-        case "fruit_tea": return "Fruit"
-        default: return "Black"
+        case "peppermint": return "Mint"
+        case "matcha": return "Matcha"
+        case "chamomile": return "Chamo"
+        case "fruit_tea": return "Berry"
+        default: return "Grn/Blk"
         }
     }
 

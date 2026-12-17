@@ -5,12 +5,12 @@ A native **iPhone + Apple Watch** SwiftUI hydration reminder app made for Maya �
 ## Features
 - **Starting Screen Prank**: Asks for her name, stops 2 letters after she starts typing, and pops up **"just joking, i know you're Maya"** 😌
 - **Big 2.0 L Battery-Shaped Water Bottle**: Animated cartoon aqua waves, rising bubbles, measurement ticks (`0.5L`–`2.0L`), botanical sage leaves, and an expressive face that reacts as the bottle fills up.
-- **Offline Hourly Reminders (10:00 AM – 10:00 PM)**: Scheduled locally with `UNUserNotificationCenter` — works completely offline in the background and mirrors automatically to her **Apple Watch** with interactive Watch buttons (*"Drank a glass (250 ml) 💧"*, *"But I had soup 🍲"*, *"In 15 mins 🙈"*).
+- **Offline Hourly Reminders (10:00 AM – 10:00 PM)**: Scheduled locally with `UNUserNotificationCenter` — works completely offline in the background and mirrors automatically to her **Apple Watch** with interactive Watch buttons (*"Drank a glass (200 ml) 💧"*, *"But I had soup 🍲"*, *"In 15 mins 🙈"*).
 - **Cute Logging Menu**:
-  - **Water 💧**: Little Sip (150 ml), Glass of Water (250 ml), Big Glass (400 ml), Full Bottle (500 ml), plus a quick `- / +` glass counter.
+  - **Water 💧**: Little Sip (25 ml), Half a Glass (100 ml), Glass of Water (200 ml), Full Bottle (500 ml), plus a quick `- / +` glass counter.
   - **Fruits 🥭**: Apple (156 ml), Banana (89 ml), Dragonfruit (168 ml), Mango (172 ml), Kiwi (63 ml).
-  - **Teas 🍵**: Herbal/Chamomile, Green Tea, Berry/Fruit Tea, Black/Chai Tea with **`-` / `+`** cup steppers.
-  - **Excuses 🙈**: Playful comebacks for *"But I had soup"*, *"I had tea this morning"*, *"Water tastes weird"*, and *"I'm not even thirsty"*.
+  - **Teas 🍵**: Peppermint Tea, Matcha, Chamomile, Berry / Fruit Tea, and Green / Black Tea with **`-` / `+`** cup steppers.
+  - **Excuses 😠**: Playful comebacks for *"But I had soup"*, *"I had tea this morning"*, *"Water tastes weird"*, and *"I'm not even thirsty"*.
 - **Encouraging Cute Messages**: Pops up bouncy praise like *"the snacc has been watered 😌"*, *"proud of u"*, *"getting wet in here 😏"*, *"well done beby"*, *"thank u for watering the Maya"*, *"👀 cant wait to see your SUPER HYDRATED face"*, and more.
 - **Native Apple Watch Companion App**: View the animated aqua battery bottle on her wrist, log water/fruits/teas (`+/-`) or plead the soup excuse right from her Watch, synced live with her iPhone via `WatchConnectivity`.
 

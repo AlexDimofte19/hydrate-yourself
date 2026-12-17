@@ -14,7 +14,7 @@ enum MenuTab: String, CaseIterable, Identifiable {
         case .water: return "💧"
         case .fruits: return "🥭"
         case .teas: return "🍵"
-        case .excuses: return "🙈"
+        case .excuses: return "😠"
         }
     }
 }
@@ -256,7 +256,7 @@ struct MainHydrationView: View {
                     Text("Glasses of Water 💧")
                         .font(.system(size: 16, weight: .bold, design: .rounded))
                         .foregroundStyle(MayaTheme.forestText)
-                    Text("250 ml per glass • quick tap")
+                    Text("200 ml per glass • quick tap")
                         .font(.system(size: 12, weight: .medium, design: .rounded))
                         .foregroundStyle(MayaTheme.mutedLeafText)
                 }

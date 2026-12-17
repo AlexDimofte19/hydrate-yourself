@@ -23,7 +23,7 @@ final class NotificationManager: NSObject, ObservableObject {
 
         let drinkAction = UNNotificationAction(
             identifier: drinkGlassActionId,
-            title: "Drank a glass (250 ml) 💧",
+            title: "Drank a glass (200 ml) 💧",
             options: []
         )
         let soupAction = UNNotificationAction(

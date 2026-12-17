@@ -17,9 +17,9 @@ struct WaterOption: Identifiable, Hashable {
     let ml: Int
 
     static let all: [WaterOption] = [
-        WaterOption(id: "small_sip", name: "Little Sip", subtitle: "baby steps", emoji: "💧", ml: 150),
-        WaterOption(id: "glass", name: "Glass of Water", subtitle: "classic hydration", emoji: "🥛", ml: 250),
-        WaterOption(id: "big_glass", name: "Big Glass", subtitle: "main character energy", emoji: "🫧", ml: 400),
+        WaterOption(id: "small_sip", name: "Little Sip", subtitle: "baby steps", emoji: "💧", ml: 25),
+        WaterOption(id: "half_glass", name: "Half a Glass", subtitle: "halfway hero", emoji: "🫧", ml: 100),
+        WaterOption(id: "glass", name: "Glass of Water", subtitle: "classic hydration", emoji: "🥛", ml: 200),
         WaterOption(id: "bottle", name: "Full Bottle", subtitle: "absolute legend", emoji: "🧴", ml: 500)
     ]
 }
@@ -50,10 +50,11 @@ struct TeaItem: Identifiable, Hashable {
     let note: String
 
     static let all: [TeaItem] = [
-        TeaItem(id: "herbal", name: "Herbal / Chamomile", emoji: "🌼", ml: 220, note: "cozy caffeine-free"),
-        TeaItem(id: "green", name: "Green Tea", emoji: "🍵", ml: 200, note: "plant-mom approved"),
+        TeaItem(id: "peppermint", name: "Peppermint Tea", emoji: "🌿", ml: 220, note: "maya approved delicacy"),
+        TeaItem(id: "matcha", name: "Matcha", emoji: "🍵", ml: 200, note: "definitely not just grass"),
+        TeaItem(id: "chamomile", name: "Chamomile", emoji: "🌼", ml: 220, note: "cozy caffeine-free"),
         TeaItem(id: "fruit_tea", name: "Berry / Fruit Tea", emoji: "🫖", ml: 220, note: "flavored leaf water"),
-        TeaItem(id: "black_chai", name: "Black / Chai Tea", emoji: "☕️", ml: 180, note: "mildly counts 👀")
+        TeaItem(id: "green_black", name: "Green / Black Tea", emoji: "☕️", ml: 200, note: "mildly counts 👀")
     ]
 }
 
