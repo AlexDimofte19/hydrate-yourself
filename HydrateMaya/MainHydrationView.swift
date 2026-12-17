@@ -147,11 +147,6 @@ struct MainHydrationView: View {
             // Quick stats strip
             HStack(spacing: 10) {
                 miniStatPill(
-                    emoji: "💧",
-                    label: "Water",
-                    value: "\(store.todayRecord.glassCount)"
-                )
-                miniStatPill(
                     emoji: "🥭",
                     label: "Fruits",
                     value: "\(store.todayRecord.entries.filter { $0.category == .fruit }.count)"

@@ -14,7 +14,7 @@ struct HydrateMayaWatchApp: App {
             WatchContentView(store: store)
                 .onChange(of: scenePhase) { _, newPhase in
                     if newPhase == .active {
-                        store.refreshForTodayIfNeeded()
+                        store.syncCurrentStateToPeer()
                     }
                 }
         }

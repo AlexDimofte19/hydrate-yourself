@@ -248,6 +248,13 @@ final class HydrationStore: ObservableObject {
         todayRecord.count(forItemId: tea.id)
     }
 
+    func syncCurrentStateToPeer() {
+        refreshForTodayIfNeeded()
+        if let encoded = try? JSONEncoder().encode(todayRecord) {
+            WatchSyncManager.shared.pushRecordData(encoded)
+        }
+    }
+
     // MARK: - Watch Sync Receiver
 
     func applyRemoteRecord(_ remote: HydrationDayRecord) {

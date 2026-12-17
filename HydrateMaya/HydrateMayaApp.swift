@@ -37,7 +37,7 @@ struct HydrateMayaApp: App {
             .preferredColorScheme(.light)
             .onChange(of: scenePhase) { _, newPhase in
                 if newPhase == .active {
-                    store.refreshForTodayIfNeeded()
+                    store.syncCurrentStateToPeer()
                     Task {
                         await notifications.refreshAuthorizationStatus()
                         if notifications.authorizationStatus == .authorized {

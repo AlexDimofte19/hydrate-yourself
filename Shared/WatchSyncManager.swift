@@ -7,6 +7,7 @@ final class WatchSyncManager: NSObject {
     static let shared = WatchSyncManager()
 
     private let payloadKey = "hydration_day_record_data"
+    private var pendingRecordData: Data?
 
     private override init() {
         super.init()
@@ -25,12 +26,22 @@ final class WatchSyncManager: NSObject {
         #if canImport(WatchConnectivity)
         guard WCSession.isSupported() else { return }
         let session = WCSession.default
-        guard session.activationState == .activated else { return }
+
+        // Queue data if WCSession is still activating (e.g., background wake from a notification tap)
+        guard session.activationState == .activated else {
+            pendingRecordData = data
+            if session.delegate == nil {
+                session.delegate = self
+            }
+            session.activate()
+            return
+        }
 
         #if os(iOS)
         guard session.isPaired, session.isWatchAppInstalled else { return }
         #endif
 
+        pendingRecordData = nil
         let payload: [String: Any] = [payloadKey: data]
 
         // Always update application context for reliable background delivery
@@ -62,8 +73,13 @@ extension WatchSyncManager: WCSessionDelegate {
         error: Error?
     ) {
         guard activationState == .activated else { return }
+
         if !session.receivedApplicationContext.isEmpty {
             handleIncomingPayload(session.receivedApplicationContext)
+        }
+
+        if let pending = pendingRecordData {
+            pushRecordData(pending)
         }
     }
 
