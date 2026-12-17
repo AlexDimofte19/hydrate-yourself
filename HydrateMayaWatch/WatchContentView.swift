@@ -3,6 +3,7 @@ import WatchKit
 
 struct WatchContentView: View {
     @ObservedObject var store: HydrationStore
+    @State private var lastExcuseId: String?
 
     var body: some View {
         ZStack {
@@ -135,14 +136,15 @@ struct WatchContentView: View {
 
             ForEach(TeaItem.all) { tea in
                 let count = store.teaCount(for: tea)
-                HStack(spacing: 6) {
+                HStack(spacing: 5) {
                     Text(tea.emoji)
-                        .font(.system(size: 17))
+                        .font(.system(size: 16))
                     Text(shortTeaName(tea))
                         .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundStyle(.white)
                         .lineLimit(1)
-                    Spacer()
+                        .minimumScaleFactor(0.72)
+                    Spacer(minLength: 2)
                     Button {
                         WKInterfaceDevice.current().play(.click)
                         store.removeTea(tea)
@@ -157,7 +159,7 @@ struct WatchContentView: View {
                     Text("\(count)")
                         .font(.system(size: 12, weight: .heavy, design: .rounded))
                         .foregroundStyle(.white)
-                        .frame(minWidth: 14)
+                        .frame(minWidth: 13)
 
                     Button {
                         WKInterfaceDevice.current().play(.success)
@@ -169,7 +171,7 @@ struct WatchContentView: View {
                     }
                     .buttonStyle(.plain)
                 }
-                .padding(.horizontal, 8)
+                .padding(.horizontal, 7)
                 .padding(.vertical, 7)
                 .background(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -177,35 +179,37 @@ struct WatchContentView: View {
                 )
             }
 
-            if let soup = ExcuseItem.all.first(where: { $0.id == "soup" }) {
-                Button {
-                    WKInterfaceDevice.current().play(.notification)
-                    store.logExcuse(soup)
-                } label: {
-                    HStack(spacing: 6) {
-                        Text("🍲")
-                        Text("But I had soup")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
-                            .foregroundStyle(MayaTheme.creamBackground)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 8)
-                    .background(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .fill(MayaTheme.terracotta.opacity(0.85))
-                    )
+            Button {
+                WKInterfaceDevice.current().play(.notification)
+                let pool = ExcuseItem.all.filter { $0.id != lastExcuseId }
+                if let excuse = (pool.isEmpty ? ExcuseItem.all : pool).randomElement() {
+                    lastExcuseId = excuse.id
+                    store.logExcuse(excuse)
                 }
-                .buttonStyle(.plain)
-                .padding(.top, 2)
+            } label: {
+                HStack(spacing: 6) {
+                    Text("😠")
+                    Text("Make an excuse")
+                        .font(.system(size: 12, weight: .bold, design: .rounded))
+                        .foregroundStyle(MayaTheme.creamBackground)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(MayaTheme.terracotta.opacity(0.85))
+                )
             }
+            .buttonStyle(.plain)
+            .padding(.top, 2)
         }
     }
 
     private func shortTeaName(_ tea: TeaItem) -> String {
         switch tea.id {
-        case "peppermint": return "Mint"
+        case "peppermint": return "Peppermint"
         case "matcha": return "Matcha"
-        case "chamomile": return "Chamo"
+        case "chamomile": return "Chamomile"
         case "fruit_tea": return "Berry"
         default: return "Grn/Blk"
         }

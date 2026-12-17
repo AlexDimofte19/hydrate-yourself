@@ -9,9 +9,10 @@ final class NotificationManager: NSObject, ObservableObject {
 
     private let categoryId = "HYDRATE_MAYA_REMINDER"
     private let drinkGlassActionId = "ACTION_DRINK_GLASS"
-    private let hadSoupActionId = "ACTION_HAD_SOUP"
+    private let excuseActionId = "ACTION_EXCUSE"
     private let snoozeActionId = "ACTION_SNOOZE_15"
     private let hourlyPrefix = "hydrate_maya_hour_"
+    private var lastExcuseId: String?
 
     private override init() {
         super.init()
@@ -26,9 +27,9 @@ final class NotificationManager: NSObject, ObservableObject {
             title: "Drank a glass (200 ml) 💧",
             options: []
         )
-        let soupAction = UNNotificationAction(
-            identifier: hadSoupActionId,
-            title: "But I had soup 🍲",
+        let excuseAction = UNNotificationAction(
+            identifier: excuseActionId,
+            title: "Make an excuse 😠",
             options: []
         )
         let snoozeAction = UNNotificationAction(
@@ -39,7 +40,7 @@ final class NotificationManager: NSObject, ObservableObject {
 
         let category = UNNotificationCategory(
             identifier: categoryId,
-            actions: [drinkAction, soupAction, snoozeAction],
+            actions: [drinkAction, excuseAction, snoozeAction],
             intentIdentifiers: [],
             options: [.customDismissAction]
         )
@@ -167,15 +168,17 @@ extension NotificationManager: UNUserNotificationCenterDelegate {
                 if let glass = WaterOption.all.first(where: { $0.id == "glass" }) {
                     HydrationStore.shared.addWater(glass)
                 }
-            case hadSoupActionId:
-                if let soup = ExcuseItem.all.first(where: { $0.id == "soup" }) {
-                    HydrationStore.shared.logExcuse(soup)
+            case excuseActionId:
+                let pool = ExcuseItem.all.filter { $0.id != lastExcuseId }
+                if let excuse = (pool.isEmpty ? ExcuseItem.all : pool).randomElement() {
+                    lastExcuseId = excuse.id
+                    HydrationStore.shared.logExcuse(excuse)
+                    scheduleFollowUp(
+                        title: "\"\(excuse.title)\" \(excuse.emoji)",
+                        body: excuse.comeback,
+                        delaySeconds: 2
+                    )
                 }
-                scheduleFollowUp(
-                    title: "Nice try Maya 🍲👀",
-                    body: "soup does NOT count as water!! gave u +100ml mercy credit, now grab an actual glass pls 💧",
-                    delaySeconds: 2
-                )
             case snoozeActionId:
                 scheduleFollowUp(
                     title: "15 mins are up! ⏰💧",
