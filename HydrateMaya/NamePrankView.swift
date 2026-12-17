@@ -99,7 +99,7 @@ struct NamePrankView: View {
                             .foregroundStyle(MayaTheme.forestText)
                             .multilineTextAlignment(.center)
 
-                        Text("the cutest slightly-dehydrated plant mom in town 🪴💦\n(and no, soup still doesn't count as water)")
+                        Text("the cutest slightly-dehydrated plant mom in town 🪴💦")
                             .font(.system(size: 16, weight: .medium, design: .rounded))
                             .foregroundStyle(MayaTheme.mutedLeafText)
                             .multilineTextAlignment(.center)

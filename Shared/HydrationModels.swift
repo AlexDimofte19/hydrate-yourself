@@ -50,10 +50,10 @@ struct TeaItem: Identifiable, Hashable {
     let note: String
 
     static let all: [TeaItem] = [
-        TeaItem(id: "peppermint", name: "Peppermint Tea", emoji: "🌿", ml: 220, note: "maya approved delicacy"),
+        TeaItem(id: "peppermint", name: "Peppermint Tea", emoji: "🌿", ml: 200, note: "maya approved delicacy"),
         TeaItem(id: "matcha", name: "Matcha", emoji: "🍵", ml: 200, note: "definitely not just grass"),
-        TeaItem(id: "chamomile", name: "Chamomile", emoji: "🌼", ml: 220, note: "cozy caffeine-free"),
-        TeaItem(id: "fruit_tea", name: "Berry / Fruit Tea", emoji: "🫖", ml: 220, note: "flavored leaf water"),
+        TeaItem(id: "chamomile", name: "Chamomile", emoji: "🌼", ml: 200, note: "cozy caffeine-free"),
+        TeaItem(id: "fruit_tea", name: "Berry / Fruit Tea", emoji: "🫖", ml: 200, note: "flavored leaf water"),
         TeaItem(id: "green_black", name: "Green / Black Tea", emoji: "☕️", ml: 200, note: "mildly counts 👀")
     ]
 }

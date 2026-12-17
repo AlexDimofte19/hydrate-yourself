@@ -6,13 +6,29 @@ struct WatchContentView: View {
 
     var body: some View {
         ZStack {
-            TabView {
-                bottlePage
-                fruitPage
-                teaAndExcusePage
+            ScrollView {
+                VStack(spacing: 12) {
+                    // Section 1: Battery Bottle + Quick Water
+                    bottleSection
+
+                    Divider()
+                        .overlay(MayaTheme.sagePrimary.opacity(0.35))
+                        .padding(.horizontal, 6)
+
+                    // Section 2: Scroll down for Fruits
+                    fruitSection
+
+                    Divider()
+                        .overlay(MayaTheme.sagePrimary.opacity(0.35))
+                        .padding(.horizontal, 6)
+
+                    // Section 3: Scroll again for Teas (+/-) & Soup Excuse
+                    teaAndExcuseSection
+                }
+                .padding(.horizontal, 4)
+                .padding(.bottom, 12)
             }
-            .tabViewStyle(.verticalPage)
-            .containerBackground(MayaTheme.watchBackground.gradient, for: .tabView)
+            .background(MayaTheme.watchBackground.ignoresSafeArea())
 
             if let toast = store.activeToast {
                 watchToastOverlay(toast)
@@ -22,10 +38,10 @@ struct WatchContentView: View {
         }
     }
 
-    // MARK: - Page 1: Battery Bottle + Quick Sip
+    // MARK: - Section 1: Battery Bottle + Quick Sip
 
-    private var bottlePage: some View {
-        VStack(spacing: 6) {
+    private var bottleSection: some View {
+        VStack(spacing: 8) {
             BatteryBottleView(
                 totalMl: store.todayRecord.totalMl,
                 goalMl: HydrationDayRecord.dailyGoalMl,
@@ -58,133 +74,130 @@ struct WatchContentView: View {
                 )
             }
             .buttonStyle(.plain)
-            .padding(.horizontal, 6)
-        }
-        .padding(.vertical, 4)
-    }
-
-    // MARK: - Page 2: Cute Fruit Menu
-
-    private var fruitPage: some View {
-        ScrollView {
-            VStack(spacing: 6) {
-                Text("Fruits 🌿")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .foregroundStyle(MayaTheme.sageLight)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 4)
-
-                ForEach(FruitItem.all) { fruit in
-                    Button {
-                        WKInterfaceDevice.current().play(.success)
-                        store.addFruit(fruit)
-                    } label: {
-                        HStack(spacing: 8) {
-                            Text(fruit.emoji)
-                                .font(.system(size: 20))
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(fruit.name)
-                                    .font(.system(size: 13, weight: .bold, design: .rounded))
-                                    .foregroundStyle(.white)
-                                Text("+\(fruit.ml) ml")
-                                    .font(.system(size: 11, weight: .semibold, design: .rounded))
-                                    .foregroundStyle(MayaTheme.aquaLight)
-                            }
-                            Spacer()
-                        }
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 8)
-                        .background(
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .fill(MayaTheme.watchCard)
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
             .padding(.horizontal, 4)
+
+            Text("scroll for fruits & tea ↓")
+                .font(.system(size: 10, weight: .semibold, design: .rounded))
+                .foregroundStyle(MayaTheme.sageLight.opacity(0.75))
         }
+        .padding(.top, 2)
     }
 
-    // MARK: - Page 3: Tea (+/-) & Soup Excuse
+    // MARK: - Section 2: Cute Fruit Menu
 
-    private var teaAndExcusePage: some View {
-        ScrollView {
-            VStack(spacing: 7) {
-                Text("Tea Cups 🍵")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
-                    .foregroundStyle(MayaTheme.sageLight)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 4)
+    private var fruitSection: some View {
+        VStack(spacing: 6) {
+            Text("Fruits 🌿")
+                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .foregroundStyle(MayaTheme.sageLight)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 4)
 
-                ForEach(TeaItem.all) { tea in
-                    let count = store.teaCount(for: tea)
-                    HStack(spacing: 6) {
-                        Text(tea.emoji)
-                            .font(.system(size: 17))
-                        Text(shortTeaName(tea))
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
-                            .foregroundStyle(.white)
-                            .lineLimit(1)
+            ForEach(FruitItem.all) { fruit in
+                Button {
+                    WKInterfaceDevice.current().play(.success)
+                    store.addFruit(fruit)
+                } label: {
+                    HStack(spacing: 8) {
+                        Text(fruit.emoji)
+                            .font(.system(size: 20))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(fruit.name)
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .foregroundStyle(.white)
+                            Text("+\(fruit.ml) ml")
+                                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                                .foregroundStyle(MayaTheme.aquaLight)
+                        }
                         Spacer()
-                        Button {
-                            WKInterfaceDevice.current().play(.click)
-                            store.removeTea(tea)
-                        } label: {
-                            Image(systemName: "minus.circle.fill")
-                                .font(.system(size: 18))
-                                .foregroundStyle(count > 0 ? MayaTheme.sageLight : .gray.opacity(0.4))
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(count == 0)
-
-                        Text("\(count)")
-                            .font(.system(size: 12, weight: .heavy, design: .rounded))
-                            .foregroundStyle(.white)
-                            .frame(minWidth: 14)
-
-                        Button {
-                            WKInterfaceDevice.current().play(.success)
-                            store.addTea(tea)
-                        } label: {
-                            Image(systemName: "plus.circle.fill")
-                                .font(.system(size: 18))
-                                .foregroundStyle(MayaTheme.aquaPrimary)
-                        }
-                        .buttonStyle(.plain)
                     }
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 7)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 8)
                     .background(
                         RoundedRectangle(cornerRadius: 14, style: .continuous)
                             .fill(MayaTheme.watchCard)
                     )
                 }
+                .buttonStyle(.plain)
+            }
+        }
+    }
 
-                // Cheeky Soup Excuse button right on the Watch!
-                if let soup = ExcuseItem.all.first(where: { $0.id == "soup" }) {
+    // MARK: - Section 3: Tea (+/-) & Soup Excuse
+
+    private var teaAndExcuseSection: some View {
+        VStack(spacing: 7) {
+            Text("Tea Cups 🍵")
+                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .foregroundStyle(MayaTheme.sageLight)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 4)
+
+            ForEach(TeaItem.all) { tea in
+                let count = store.teaCount(for: tea)
+                HStack(spacing: 6) {
+                    Text(tea.emoji)
+                        .font(.system(size: 17))
+                    Text(shortTeaName(tea))
+                        .font(.system(size: 12, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    Spacer()
                     Button {
-                        WKInterfaceDevice.current().play(.notification)
-                        store.logExcuse(soup)
+                        WKInterfaceDevice.current().play(.click)
+                        store.removeTea(tea)
                     } label: {
-                        HStack(spacing: 6) {
-                            Text("🍲")
-                            Text("But I had soup")
-                                .font(.system(size: 12, weight: .bold, design: .rounded))
-                                .foregroundStyle(MayaTheme.creamBackground)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
-                        .background(
-                            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .fill(MayaTheme.terracotta.opacity(0.85))
-                        )
+                        Image(systemName: "minus.circle.fill")
+                            .font(.system(size: 18))
+                            .foregroundStyle(count > 0 ? MayaTheme.sageLight : .gray.opacity(0.4))
                     }
                     .buttonStyle(.plain)
-                    .padding(.top, 2)
+                    .disabled(count == 0)
+
+                    Text("\(count)")
+                        .font(.system(size: 12, weight: .heavy, design: .rounded))
+                        .foregroundStyle(.white)
+                        .frame(minWidth: 14)
+
+                    Button {
+                        WKInterfaceDevice.current().play(.success)
+                        store.addTea(tea)
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.system(size: 18))
+                            .foregroundStyle(MayaTheme.aquaPrimary)
+                    }
+                    .buttonStyle(.plain)
                 }
+                .padding(.horizontal, 8)
+                .padding(.vertical, 7)
+                .background(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(MayaTheme.watchCard)
+                )
             }
-            .padding(.horizontal, 4)
+
+            if let soup = ExcuseItem.all.first(where: { $0.id == "soup" }) {
+                Button {
+                    WKInterfaceDevice.current().play(.notification)
+                    store.logExcuse(soup)
+                } label: {
+                    HStack(spacing: 6) {
+                        Text("🍲")
+                        Text("But I had soup")
+                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .foregroundStyle(MayaTheme.creamBackground)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(MayaTheme.terracotta.opacity(0.85))
+                    )
+                }
+                .buttonStyle(.plain)
+                .padding(.top, 2)
+            }
         }
     }
 
