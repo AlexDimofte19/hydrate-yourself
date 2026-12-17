@@ -55,22 +55,24 @@ final class HydrationStore: ObservableObject {
             loadedHistory = decoded
         }
 
+        let initialToday: HydrationDayRecord
         if let data = defaults.data(forKey: Keys.todayRecord),
            let saved = try? JSONDecoder().decode(HydrationDayRecord.self, from: data) {
             // Preserve previous day's record in history if the day rolled over while closed
             loadedHistory[saved.dateKey] = saved
             if saved.dateKey == todayKey {
-                self.todayRecord = saved
+                initialToday = saved
             } else {
-                self.todayRecord = HydrationDayRecord(dateKey: todayKey, entries: [], updatedAt: Date())
+                initialToday = HydrationDayRecord(dateKey: todayKey, entries: [], updatedAt: Date())
             }
         } else if let savedToday = loadedHistory[todayKey] {
-            self.todayRecord = savedToday
+            initialToday = savedToday
         } else {
-            self.todayRecord = HydrationDayRecord(dateKey: todayKey, entries: [], updatedAt: Date())
+            initialToday = HydrationDayRecord(dateKey: todayKey, entries: [], updatedAt: Date())
         }
 
-        loadedHistory[todayKey] = self.todayRecord
+        loadedHistory[todayKey] = initialToday
+        self.todayRecord = initialToday
         self.dailyHistory = loadedHistory
         if let encodedHistory = try? JSONEncoder().encode(loadedHistory) {
             defaults.set(encodedHistory, forKey: Keys.dailyHistory)
