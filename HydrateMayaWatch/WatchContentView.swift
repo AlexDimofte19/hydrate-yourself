@@ -1,0 +1,230 @@
+import SwiftUI
+import WatchKit
+
+struct WatchContentView: View {
+    @ObservedObject var store: HydrationStore
+
+    var body: some View {
+        ZStack {
+            TabView {
+                bottlePage
+                fruitPage
+                teaAndExcusePage
+            }
+            .tabViewStyle(.verticalPage)
+            .containerBackground(MayaTheme.watchBackground.gradient, for: .tabView)
+
+            if let toast = store.activeToast {
+                watchToastOverlay(toast)
+                    .transition(.scale(scale: 0.9).combined(with: .opacity))
+                    .zIndex(10)
+            }
+        }
+    }
+
+    // MARK: - Page 1: Battery Bottle + Quick Sip
+
+    private var bottlePage: some View {
+        VStack(spacing: 6) {
+            BatteryBottleView(
+                totalMl: store.todayRecord.totalMl,
+                goalMl: HydrationDayRecord.dailyGoalMl,
+                isCompact: true
+            )
+
+            Button {
+                WKInterfaceDevice.current().play(.success)
+                if let glass = WaterOption.all.first(where: { $0.id == "glass" }) {
+                    store.addWater(glass)
+                }
+            } label: {
+                HStack(spacing: 4) {
+                    Text("💧")
+                    Text("+250 ml")
+                        .font(.system(size: 14, weight: .heavy, design: .rounded))
+                }
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(
+                    Capsule()
+                        .fill(
+                            LinearGradient(
+                                colors: [MayaTheme.aquaPrimary, MayaTheme.aquaDeep],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                )
+            }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 6)
+        }
+        .padding(.vertical, 4)
+    }
+
+    // MARK: - Page 2: Cute Fruit Menu
+
+    private var fruitPage: some View {
+        ScrollView {
+            VStack(spacing: 6) {
+                Text("Fruits 🌿")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundStyle(MayaTheme.sageLight)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 4)
+
+                ForEach(FruitItem.all) { fruit in
+                    Button {
+                        WKInterfaceDevice.current().play(.success)
+                        store.addFruit(fruit)
+                    } label: {
+                        HStack(spacing: 8) {
+                            Text(fruit.emoji)
+                                .font(.system(size: 20))
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text(fruit.name)
+                                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                                    .foregroundStyle(.white)
+                                Text("+\(fruit.ml) ml")
+                                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                                    .foregroundStyle(MayaTheme.aquaLight)
+                            }
+                            Spacer()
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(MayaTheme.watchCard)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(.horizontal, 4)
+        }
+    }
+
+    // MARK: - Page 3: Tea (+/-) & Soup Excuse
+
+    private var teaAndExcusePage: some View {
+        ScrollView {
+            VStack(spacing: 7) {
+                Text("Tea Cups 🍵")
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .foregroundStyle(MayaTheme.sageLight)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 4)
+
+                ForEach(TeaItem.all) { tea in
+                    let count = store.teaCount(for: tea)
+                    HStack(spacing: 6) {
+                        Text(tea.emoji)
+                            .font(.system(size: 17))
+                        Text(shortTeaName(tea))
+                            .font(.system(size: 12, weight: .bold, design: .rounded))
+                            .foregroundStyle(.white)
+                            .lineLimit(1)
+                        Spacer()
+                        Button {
+                            WKInterfaceDevice.current().play(.click)
+                            store.removeTea(tea)
+                        } label: {
+                            Image(systemName: "minus.circle.fill")
+                                .font(.system(size: 18))
+                                .foregroundStyle(count > 0 ? MayaTheme.sageLight : .gray.opacity(0.4))
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(count == 0)
+
+                        Text("\(count)")
+                            .font(.system(size: 12, weight: .heavy, design: .rounded))
+                            .foregroundStyle(.white)
+                            .frame(minWidth: 14)
+
+                        Button {
+                            WKInterfaceDevice.current().play(.success)
+                            store.addTea(tea)
+                        } label: {
+                            Image(systemName: "plus.circle.fill")
+                                .font(.system(size: 18))
+                                .foregroundStyle(MayaTheme.aquaPrimary)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 7)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(MayaTheme.watchCard)
+                    )
+                }
+
+                // Cheeky Soup Excuse button right on the Watch!
+                if let soup = ExcuseItem.all.first(where: { $0.id == "soup" }) {
+                    Button {
+                        WKInterfaceDevice.current().play(.notification)
+                        store.logExcuse(soup)
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text("🍲")
+                            Text("But I had soup")
+                                .font(.system(size: 12, weight: .bold, design: .rounded))
+                                .foregroundStyle(MayaTheme.creamBackground)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                                .fill(MayaTheme.terracotta.opacity(0.85))
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 2)
+                }
+            }
+            .padding(.horizontal, 4)
+        }
+    }
+
+    private func shortTeaName(_ tea: TeaItem) -> String {
+        switch tea.id {
+        case "herbal": return "Herbal"
+        case "green": return "Green"
+        case "fruit_tea": return "Fruit"
+        default: return "Black"
+        }
+    }
+
+    private func watchToastOverlay(_ toast: FeedbackToast) -> some View {
+        VStack(spacing: 5) {
+            Text(toast.emoji)
+                .font(.system(size: 26))
+            Text(toast.message)
+                .font(.system(size: 12, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
+                .multilineTextAlignment(.center)
+                .lineLimit(4)
+            if let delta = toast.deltaText {
+                Text(delta)
+                    .font(.system(size: 11, weight: .heavy, design: .rounded))
+                    .foregroundStyle(MayaTheme.aquaFoam)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(MayaTheme.watchCard.opacity(0.97))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(toast.isExcuse ? MayaTheme.terracotta : MayaTheme.aquaPrimary, lineWidth: 2)
+                )
+        )
+        .padding(.horizontal, 6)
+        .onTapGesture {
+            store.dismissToast()
+        }
+    }
+}

@@ -1,0 +1,190 @@
+import Foundation
+import UserNotifications
+
+@MainActor
+final class NotificationManager: NSObject, ObservableObject {
+    static let shared = NotificationManager()
+
+    @Published var authorizationStatus: UNAuthorizationStatus = .notDetermined
+
+    private let categoryId = "HYDRATE_MAYA_REMINDER"
+    private let drinkGlassActionId = "ACTION_DRINK_GLASS"
+    private let hadSoupActionId = "ACTION_HAD_SOUP"
+    private let snoozeActionId = "ACTION_SNOOZE_15"
+    private let hourlyPrefix = "hydrate_maya_hour_"
+
+    private override init() {
+        super.init()
+    }
+
+    func configure() {
+        let center = UNUserNotificationCenter.current()
+        center.delegate = self
+
+        let drinkAction = UNNotificationAction(
+            identifier: drinkGlassActionId,
+            title: "Drank a glass (250 ml) 💧",
+            options: []
+        )
+        let soupAction = UNNotificationAction(
+            identifier: hadSoupActionId,
+            title: "But I had soup 🍲",
+            options: []
+        )
+        let snoozeAction = UNNotificationAction(
+            identifier: snoozeActionId,
+            title: "In 15 mins 🙈",
+            options: []
+        )
+
+        let category = UNNotificationCategory(
+            identifier: categoryId,
+            actions: [drinkAction, soupAction, snoozeAction],
+            intentIdentifiers: [],
+            options: [.customDismissAction]
+        )
+        center.setNotificationCategories([category])
+
+        Task {
+            await refreshAuthorizationStatus()
+        }
+    }
+
+    func refreshAuthorizationStatus() async {
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        authorizationStatus = settings.authorizationStatus
+    }
+
+    func requestPermissionAndSchedule() async -> Bool {
+        let center = UNUserNotificationCenter.current()
+        do {
+            let granted = try await center.requestAuthorization(options: [.alert, .sound, .badge])
+            await refreshAuthorizationStatus()
+            if granted {
+                await rescheduleHourlyReminders()
+            }
+            return granted
+        } catch {
+            return false
+        }
+    }
+
+    /// Schedules offline local hourly reminders from startHour (10 AM) through endHour (10 PM).
+    /// iOS automatically mirrors these to Maya's paired Apple Watch!
+    func rescheduleHourlyReminders() async {
+        let center = UNUserNotificationCenter.current()
+        let store = HydrationStore.shared
+
+        // Remove previous hourly schedules
+        let existing = await center.pendingNotificationRequests()
+        let toRemove = existing
+            .map(\.identifier)
+            .filter { $0.hasPrefix(hourlyPrefix) }
+        center.removePendingNotificationRequests(withIdentifiers: toRemove)
+
+        guard store.remindersEnabled else { return }
+
+        let start = max(0, min(23, store.reminderStartHour))
+        let end = max(start, min(23, store.reminderEndHour))
+        let messages = HydrationMessages.hourlyReminders.shuffled()
+
+        for (offset, hour) in (start...end).enumerated() {
+            let content = UNMutableNotificationContent()
+            content.title = "Water the Maya 🪴💧"
+            content.body = messages[offset % messages.count]
+            content.sound = .default
+            content.categoryIdentifier = categoryId
+
+            var dateComponents = DateComponents()
+            dateComponents.hour = hour
+            dateComponents.minute = 0
+
+            let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
+            let request = UNNotificationRequest(
+                identifier: "\(hourlyPrefix)\(hour)",
+                content: content,
+                trigger: trigger
+            )
+
+            try? await center.add(request)
+        }
+    }
+
+    /// Fires a real local notification in 5 seconds so you can test the iPhone + Apple Watch buzz immediately.
+    func sendTestNotification(delaySeconds: TimeInterval = 5) async {
+        let granted = await requestPermissionAndSchedule()
+        guard granted else { return }
+
+        let content = UNMutableNotificationContent()
+        content.title = "Water the Maya 🪴💧"
+        content.body = HydrationMessages.hourlyReminders.randomElement()
+            ?? "it is time to water the snacc (that's you, drink some water)"
+        content.sound = .default
+        content.categoryIdentifier = categoryId
+
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: max(1, delaySeconds), repeats: false)
+        let request = UNNotificationRequest(
+            identifier: "hydrate_maya_test_\(UUID().uuidString)",
+            content: content,
+            trigger: trigger
+        )
+        try? await UNUserNotificationCenter.current().add(request)
+    }
+
+    private func scheduleFollowUp(title: String, body: String, delaySeconds: TimeInterval) {
+        let content = UNMutableNotificationContent()
+        content.title = title
+        content.body = body
+        content.sound = .default
+        content.categoryIdentifier = categoryId
+
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delaySeconds, repeats: false)
+        let request = UNNotificationRequest(
+            identifier: "hydrate_maya_followup_\(UUID().uuidString)",
+            content: content,
+            trigger: trigger
+        )
+        UNUserNotificationCenter.current().add(request)
+    }
+}
+
+extension NotificationManager: UNUserNotificationCenterDelegate {
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification
+    ) async -> UNNotificationPresentationOptions {
+        [.banner, .sound, .list]
+    }
+
+    nonisolated func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse
+    ) async {
+        let actionId = response.actionIdentifier
+        await MainActor.run {
+            switch actionId {
+            case drinkGlassActionId:
+                if let glass = WaterOption.all.first(where: { $0.id == "glass" }) {
+                    HydrationStore.shared.addWater(glass)
+                }
+            case hadSoupActionId:
+                if let soup = ExcuseItem.all.first(where: { $0.id == "soup" }) {
+                    HydrationStore.shared.logExcuse(soup)
+                }
+                scheduleFollowUp(
+                    title: "Nice try Maya 🍲👀",
+                    body: "soup does NOT count as water!! gave u +100ml mercy credit, now grab an actual glass pls 💧",
+                    delaySeconds: 2
+                )
+            case snoozeActionId:
+                scheduleFollowUp(
+                    title: "15 mins are up! ⏰💧",
+                    body: "okay no more delaying, it is time to water the snacc 😌💦",
+                    delaySeconds: 15 * 60
+                )
+            default:
+                break
+            }
+        }
+    }
+}

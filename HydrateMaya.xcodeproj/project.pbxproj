@@ -1,0 +1,430 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		70D3F330FCB814B0144E0F9B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3789FB5453B123FE014AE8 /* Theme.swift */; };
+		06D6887E7FA4E0FB2B6DA086 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3789FB5453B123FE014AE8 /* Theme.swift */; };
+		ADC9E2A10D53B5FCC119FFB7 /* HydrationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7562D4FA84760208C140EB /* HydrationModels.swift */; };
+		2B8CC4335FCFFE1AC54C1C9A /* HydrationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E7562D4FA84760208C140EB /* HydrationModels.swift */; };
+		D5F96F8225A0D3E32606FC4C /* HydrationMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630F2575B9F7B435622A547F /* HydrationMessages.swift */; };
+		03F2D6792A0D7D24727DD20C /* HydrationMessages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 630F2575B9F7B435622A547F /* HydrationMessages.swift */; };
+		796B40F7E03905D2EB48E44E /* HydrationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FC803714E0DB6F705CFD67 /* HydrationStore.swift */; };
+		8DB02AD913D8FFC68A96250D /* HydrationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05FC803714E0DB6F705CFD67 /* HydrationStore.swift */; };
+		885EC2C9B60132AA22B2E4C2 /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4943C2FC7337CC329FEE05E /* WatchSyncManager.swift */; };
+		2F551A4FAC858AC8D7B6D3FB /* WatchSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4943C2FC7337CC329FEE05E /* WatchSyncManager.swift */; };
+		17B63B73238569B5D306A9CC /* BatteryBottleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30452D679BC9CCB1F8A58C57 /* BatteryBottleView.swift */; };
+		FF0945A7E022D97CF6670A42 /* BatteryBottleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30452D679BC9CCB1F8A58C57 /* BatteryBottleView.swift */; };
+		C6AD89959DF3F149B7088E2F /* HydrateMayaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5AB7BFAC94F3CEE0469B8F /* HydrateMayaApp.swift */; };
+		254F314D96E81E40C520F603 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99ED115832D27959888FFD8 /* NotificationManager.swift */; };
+		C995B15A7066A0071B8CEE0E /* NamePrankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF64C0B9CC517025277342A /* NamePrankView.swift */; };
+		E2CA71433D6F7C7A15E6D5BD /* MainHydrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */; };
+		64E2B74C247A7BB731B56740 /* SettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */; };
+		75388BE33B1A794872213010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1D829359F5C1D9094670516 /* Assets.xcassets */; };
+		0E53F6B844E4554BEC9B4976 /* HydrateMayaWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF740BFAAA514F2AB227F49 /* HydrateMayaWatchApp.swift */; };
+		CBDD3FFDC496A8642E12F506 /* WatchContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E42E747D5DA979B27179BC0 /* WatchContentView.swift */; };
+		4D54E956B60D6C7D44786C38 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E6455F3E1673459DE5690CFF /* Assets.xcassets */; };
+		8EA953CB5ED373B044AFC875 /* HydrateMayaWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 17C764B6CBD53AC36DA9AC76 /* HydrateMayaWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		30B83BA5BA9280D4379AEEF3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 447971A7CBAD8459106431D0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C914B4FBB6AC781373D30941;
+			remoteInfo = HydrateMayaWatch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		39E18D715EDA5C5D62BD5B16 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				8EA953CB5ED373B044AFC875 /* HydrateMayaWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		AF3789FB5453B123FE014AE8 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		6E7562D4FA84760208C140EB /* HydrationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HydrationModels.swift; sourceTree = "<group>"; };
+		630F2575B9F7B435622A547F /* HydrationMessages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HydrationMessages.swift; sourceTree = "<group>"; };
+		05FC803714E0DB6F705CFD67 /* HydrationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HydrationStore.swift; sourceTree = "<group>"; };
+		D4943C2FC7337CC329FEE05E /* WatchSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSyncManager.swift; sourceTree = "<group>"; };
+		30452D679BC9CCB1F8A58C57 /* BatteryBottleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryBottleView.swift; sourceTree = "<group>"; };
+		6F5AB7BFAC94F3CEE0469B8F /* HydrateMayaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HydrateMayaApp.swift; sourceTree = "<group>"; };
+		A99ED115832D27959888FFD8 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		4EF64C0B9CC517025277342A /* NamePrankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NamePrankView.swift; sourceTree = "<group>"; };
+		5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainHydrationView.swift; sourceTree = "<group>"; };
+		2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheetView.swift; sourceTree = "<group>"; };
+		A1D829359F5C1D9094670516 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		2D2913F1F4F0345C1D9457D6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		8DF740BFAAA514F2AB227F49 /* HydrateMayaWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HydrateMayaWatchApp.swift; sourceTree = "<group>"; };
+		8E42E747D5DA979B27179BC0 /* WatchContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchContentView.swift; sourceTree = "<group>"; };
+		E6455F3E1673459DE5690CFF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E523AC5A4CE8BD541D13656D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		D15D9E8BF0F560BFA028BF80 /* HydrateMaya.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HydrateMaya.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		17C764B6CBD53AC36DA9AC76 /* HydrateMayaWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HydrateMayaWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		51FF487622B86F7C097DA642 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		74D751BCDE46D7F46D40C13A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				B46A6AFB1DC88CE23F6E63F1 /* Shared */,
+				6E44287DA3E7BB505C765ED9 /* HydrateMaya */,
+				B3FE381DFAAAD5BD287FEBF0 /* HydrateMayaWatch */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D15D9E8BF0F560BFA028BF80 /* HydrateMaya.app */,
+				17C764B6CBD53AC36DA9AC76 /* HydrateMayaWatch.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B46A6AFB1DC88CE23F6E63F1 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				AF3789FB5453B123FE014AE8 /* Theme.swift */,
+				6E7562D4FA84760208C140EB /* HydrationModels.swift */,
+				630F2575B9F7B435622A547F /* HydrationMessages.swift */,
+				05FC803714E0DB6F705CFD67 /* HydrationStore.swift */,
+				D4943C2FC7337CC329FEE05E /* WatchSyncManager.swift */,
+				30452D679BC9CCB1F8A58C57 /* BatteryBottleView.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6E44287DA3E7BB505C765ED9 /* HydrateMaya */ = {
+			isa = PBXGroup;
+			children = (
+				6F5AB7BFAC94F3CEE0469B8F /* HydrateMayaApp.swift */,
+				A99ED115832D27959888FFD8 /* NotificationManager.swift */,
+				4EF64C0B9CC517025277342A /* NamePrankView.swift */,
+				5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */,
+				2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */,
+				A1D829359F5C1D9094670516 /* Assets.xcassets */,
+				2D2913F1F4F0345C1D9457D6 /* Info.plist */,
+			);
+			path = HydrateMaya;
+			sourceTree = "<group>";
+		};
+		B3FE381DFAAAD5BD287FEBF0 /* HydrateMayaWatch */ = {
+			isa = PBXGroup;
+			children = (
+				8DF740BFAAA514F2AB227F49 /* HydrateMayaWatchApp.swift */,
+				8E42E747D5DA979B27179BC0 /* WatchContentView.swift */,
+				E6455F3E1673459DE5690CFF /* Assets.xcassets */,
+				E523AC5A4CE8BD541D13656D /* Info.plist */,
+			);
+			path = HydrateMayaWatch;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		DCE69E337B2C89DF7D5D225B /* HydrateMaya */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 995ED2B8D41C78CB55EB132B /* Build configuration list for PBXNativeTarget "HydrateMaya" */;
+			buildPhases = (
+				40ED3FB34A50CAE5E3BFDD07 /* Sources */,
+				51FF487622B86F7C097DA642 /* Frameworks */,
+				506C17248D31E3F73E46EC37 /* Resources */,
+				39E18D715EDA5C5D62BD5B16 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0E3418FE50D1DCB1DDD77790 /* PBXTargetDependency */,
+			);
+			name = HydrateMaya;
+			productName = HydrateMaya;
+			productReference = D15D9E8BF0F560BFA028BF80 /* HydrateMaya.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C914B4FBB6AC781373D30941 /* HydrateMayaWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CB8D9A4BF60B1B2A1A856CBF /* Build configuration list for PBXNativeTarget "HydrateMayaWatch" */;
+			buildPhases = (
+				E97A1745DCA6497327906814 /* Sources */,
+				74D751BCDE46D7F46D40C13A /* Frameworks */,
+				6285530585A8B00F349D44C0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HydrateMayaWatch;
+			productName = HydrateMayaWatch;
+			productReference = 17C764B6CBD53AC36DA9AC76 /* HydrateMayaWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		447971A7CBAD8459106431D0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					DCE69E337B2C89DF7D5D225B = { CreatedOnToolsVersion = 16.0; };
+					C914B4FBB6AC781373D30941 = { CreatedOnToolsVersion = 16.0; };
+				};
+			};
+			buildConfigurationList = 7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "HydrateMaya" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DCE69E337B2C89DF7D5D225B /* HydrateMaya */,
+				C914B4FBB6AC781373D30941 /* HydrateMayaWatch */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		506C17248D31E3F73E46EC37 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				75388BE33B1A794872213010 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6285530585A8B00F349D44C0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D54E956B60D6C7D44786C38 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		40ED3FB34A50CAE5E3BFDD07 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				70D3F330FCB814B0144E0F9B /* Theme.swift in Sources */,
+				ADC9E2A10D53B5FCC119FFB7 /* HydrationModels.swift in Sources */,
+				D5F96F8225A0D3E32606FC4C /* HydrationMessages.swift in Sources */,
+				796B40F7E03905D2EB48E44E /* HydrationStore.swift in Sources */,
+				885EC2C9B60132AA22B2E4C2 /* WatchSyncManager.swift in Sources */,
+				17B63B73238569B5D306A9CC /* BatteryBottleView.swift in Sources */,
+				C6AD89959DF3F149B7088E2F /* HydrateMayaApp.swift in Sources */,
+				254F314D96E81E40C520F603 /* NotificationManager.swift in Sources */,
+				C995B15A7066A0071B8CEE0E /* NamePrankView.swift in Sources */,
+				E2CA71433D6F7C7A15E6D5BD /* MainHydrationView.swift in Sources */,
+				64E2B74C247A7BB731B56740 /* SettingsSheetView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E97A1745DCA6497327906814 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				06D6887E7FA4E0FB2B6DA086 /* Theme.swift in Sources */,
+				2B8CC4335FCFFE1AC54C1C9A /* HydrationModels.swift in Sources */,
+				03F2D6792A0D7D24727DD20C /* HydrationMessages.swift in Sources */,
+				8DB02AD913D8FFC68A96250D /* HydrationStore.swift in Sources */,
+				2F551A4FAC858AC8D7B6D3FB /* WatchSyncManager.swift in Sources */,
+				FF0945A7E022D97CF6670A42 /* BatteryBottleView.swift in Sources */,
+				0E53F6B844E4554BEC9B4976 /* HydrateMayaWatchApp.swift in Sources */,
+				CBDD3FFDC496A8642E12F506 /* WatchContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0E3418FE50D1DCB1DDD77790 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C914B4FBB6AC781373D30941 /* HydrateMayaWatch */;
+			targetProxy = 30B83BA5BA9280D4379AEEF3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C19BB360D63F1BA9F02BAB59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				MARKETING_VERSION = 1.0;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		88A29AB70C762FCDF6D9A1D3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				MARKETING_VERSION = 1.0;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5A7613EAE3D066B7B0BF72EF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HydrateMaya/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexdimofte.hydratemaya;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		11A8C02B86F1818439341648 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HydrateMaya/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexdimofte.hydratemaya;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		D005FAE14F7BC2B37FEE9256 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HydrateMayaWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexdimofte.hydratemaya.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		CEDBE4C95409CD5CF8A30FAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HydrateMayaWatch/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.alexdimofte.hydratemaya.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7EF2517A8FE63F4681EC5EEA /* Build configuration list for PBXProject "HydrateMaya" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C19BB360D63F1BA9F02BAB59 /* Debug */,
+				88A29AB70C762FCDF6D9A1D3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		995ED2B8D41C78CB55EB132B /* Build configuration list for PBXNativeTarget "HydrateMaya" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5A7613EAE3D066B7B0BF72EF /* Debug */,
+				11A8C02B86F1818439341648 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CB8D9A4BF60B1B2A1A856CBF /* Build configuration list for PBXNativeTarget "HydrateMayaWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D005FAE14F7BC2B37FEE9256 /* Debug */,
+				CEDBE4C95409CD5CF8A30FAE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 447971A7CBAD8459106431D0 /* Project object */;
+}

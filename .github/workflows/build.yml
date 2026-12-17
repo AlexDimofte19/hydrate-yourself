@@ -1,0 +1,40 @@
+name: Build iOS & watchOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  xcode-build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Build iOS App (+ Embedded Apple Watch App)
+        run: |
+          xcodebuild \
+            -project HydrateMaya.xcodeproj \
+            -scheme HydrateMaya \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Build Apple Watch App
+        run: |
+          xcodebuild \
+            -project HydrateMaya.xcodeproj \
+            -scheme HydrateMayaWatch \
+            -configuration Debug \
+            -destination 'generic/platform=watchOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
