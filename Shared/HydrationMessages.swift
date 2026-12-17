@@ -27,7 +27,22 @@ enum HydrationMessages {
         "imagine how unstoppable a fully hydrated Maya would be 🌊✨",
         "don't make me send the hydration police 🚓💧 drink some water beby",
         "afternoon check-in: have you watered the snacc recently? 😌💧",
-        "water tastes like being pretty and having zero headaches, take a sip 💧"
+        "water tastes like being pretty and having zero headaches, take a sip 💧",
+        "URGENT ALERT: scientists confirm Maya is currently 60% peppermint tea and 40% vibes. add water pls 🔬💧",
+        "breaking: boyfriend files missing persons report for Maya's water bottle 🚨🧴",
+        "weather forecast for Maya: 0% chance of rain, 100% chance you need a glass of water rn 🌦️💧",
+        "breaking news: local houseplant threatens to move out unless Maya drinks water 🪴🧳",
+        "PSA: your brain is literally a tiny wet sponge and right now it's looking crispy 🧠🧽💧",
+        "scientists baffled as gorgeous woman attempts to survive on 1 cup of tea and sheer audacity 🍵🔍",
+        "breaking: soup officially ruled NOT a beverage by the International Hydration Court ⚖️🍲",
+        "hello this is your kidneys calling ☎️ we'd like to schedule a brief water meeting 💧",
+        "emergency broadcast: the snacc is drying out!! deploy 200 ml immediately 🚨😌💦",
+        "fun fact: humans are 70% water, Maya is currently polling at 12% and a mango 🥭📉",
+        "breaking news: local cutie claims water 'tastes weird', refuses to elaborate, still needs a sip 😤💧",
+        "matcha is definitely not just grass, but you still need actual water beby 🍵🌿💧",
+        "your plants just formed a union and their #1 demand is that you take 3 sips right now 🪴✊💧",
+        "patch notes for Maya v2.0: fixed headache bug by actually drinking a glass of water 🛠️💧",
+        "hot girl check-in: have we had transparent liquid today or just vibes and chamomile? 🌼👀"
     ]
 
     /// Encouraging cute messages shown after drinking water or logging fruit/tea.
