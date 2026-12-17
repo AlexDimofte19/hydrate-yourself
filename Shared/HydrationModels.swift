@@ -163,6 +163,7 @@ struct HydrationDayRecord: Codable, Equatable {
     static func todayKey(for date: Date = Date()) -> String {
         let formatter = DateFormatter()
         formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.timeZone = .current
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter.string(from: date)
     }

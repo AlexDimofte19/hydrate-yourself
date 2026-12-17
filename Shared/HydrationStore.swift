@@ -32,6 +32,8 @@ final class HydrationStore: ObservableObject {
 
     private let defaults = UserDefaults.standard
     private var toastDismissTask: Task<Void, Never>?
+    private var midnightResetTask: Task<Void, Never>?
+    private var dayChangeObserver: NSObjectProtocol?
 
     private enum Keys {
         static let todayRecord = "hydrate_maya_today_record_v1"
@@ -63,14 +65,48 @@ final class HydrationStore: ObservableObject {
         self.reminderStartHour = savedStart ?? 10 // 10:00 AM default
         self.reminderEndHour = savedEnd ?? 22     // 10:00 PM default
         self.streakDays = defaults.integer(forKey: Keys.streakDays)
+
+        // Automatically refresh the counter the moment local time crosses 12:00 AM midnight
+        dayChangeObserver = NotificationCenter.default.addObserver(
+            forName: .NSCalendarDayChanged,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.refreshForTodayIfNeeded()
+                self?.scheduleNextMidnightReset()
+            }
+        }
+        scheduleNextMidnightReset()
     }
 
-    /// Ensures the bottle cleanly resets for a new day if the calendar date rolled over.
+    /// Ensures the bottle cleanly resets for a new day once local time passes 12:00 AM midnight.
     func refreshForTodayIfNeeded() {
         let currentKey = HydrationDayRecord.todayKey()
         if todayRecord.dateKey != currentKey {
             todayRecord = HydrationDayRecord(dateKey: currentKey, entries: [], updatedAt: Date())
             persist(syncToPeer: true)
+        }
+    }
+
+    private func scheduleNextMidnightReset() {
+        midnightResetTask?.cancel()
+        let now = Date()
+        guard let nextMidnight = Calendar.current.nextDate(
+            after: now,
+            matching: DateComponents(hour: 0, minute: 0, second: 1),
+            matchingPolicy: .nextTime
+        ) else {
+            return
+        }
+        let delaySeconds = max(1, nextMidnight.timeIntervalSince(now))
+        midnightResetTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: UInt64(delaySeconds * 1_000_000_000))
+            guard !Task.isCancelled else { return }
+            await MainActor.run {
+                self?.refreshForTodayIfNeeded()
+                self?.scheduleNextMidnightReset()
+            }
         }
     }
 
@@ -258,6 +294,7 @@ final class HydrationStore: ObservableObject {
     // MARK: - Watch Sync Receiver
 
     func applyRemoteRecord(_ remote: HydrationDayRecord) {
+        refreshForTodayIfNeeded()
         let currentKey = HydrationDayRecord.todayKey()
         guard remote.dateKey == currentKey else { return }
         if remote.updatedAt >= todayRecord.updatedAt {
