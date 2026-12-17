@@ -65,7 +65,7 @@ enum HydrationMessages {
     ]
 
     static let teaPraise: [String] = [
-        "tea counts... mostly 😌 still sneak some real water in beby",
+        "tea counts 😌 pls still drink water",
         "cozy leaf-water logged 🍵 proud of u",
         "the snacc has been warm-watered 😌🫖",
         "well done beby, very cozy plant-mom energy 🌿🍵",

@@ -61,7 +61,7 @@ struct NamePrankView: View {
                             .font(.system(size: 16, weight: .medium, design: .rounded))
                             .foregroundStyle(MayaTheme.mutedLeafText)
 
-                        TextField("type your name...", text: $typedName)
+                        TextField("type your name", text: $typedName)
                             .font(.system(size: 20, weight: .semibold, design: .rounded))
                             .foregroundStyle(MayaTheme.forestText)
                             .multilineTextAlignment(.center)
