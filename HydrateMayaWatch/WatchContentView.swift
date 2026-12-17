@@ -49,39 +49,67 @@ struct WatchContentView: View {
                 isCompact: true
             )
 
-            Button {
-                WKInterfaceDevice.current().play(.success)
-                if let glass = WaterOption.all.first(where: { $0.id == "glass" }) {
-                    store.addWater(glass)
-                }
-            } label: {
-                HStack(spacing: 4) {
-                    Text("💧")
-                    Text("+200 ml")
-                        .font(.system(size: 14, weight: .heavy, design: .rounded))
-                }
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
-                .background(
-                    Capsule()
-                        .fill(
-                            LinearGradient(
-                                colors: [MayaTheme.aquaPrimary, MayaTheme.aquaDeep],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                )
+            // Quick tap row: Little Sip (💧 25 ml) & Glass (🥛 200 ml)
+            HStack(spacing: 6) {
+                watchWaterPill(optionId: "small_sip", label: "25 ml", primary: false)
+                watchWaterPill(optionId: "glass", label: "200 ml", primary: true)
             }
-            .buttonStyle(.plain)
-            .padding(.horizontal, 4)
+            .padding(.horizontal, 2)
+
+            // Secondary row: Half a Glass (🫧 100 ml) & Full Bottle (🧴 500 ml)
+            HStack(spacing: 6) {
+                watchWaterPill(optionId: "half_glass", label: "100 ml", primary: false)
+                watchWaterPill(optionId: "bottle", label: "500 ml", primary: false)
+            }
+            .padding(.horizontal, 2)
 
             Text("scroll for fruits & tea ↓")
                 .font(.system(size: 10, weight: .semibold, design: .rounded))
                 .foregroundStyle(MayaTheme.sageLight.opacity(0.75))
         }
         .padding(.top, 2)
+    }
+
+    private func watchWaterPill(optionId: String, label: String, primary: Bool) -> some View {
+        let option = WaterOption.all.first(where: { $0.id == optionId })
+        return Button {
+            WKInterfaceDevice.current().play(.success)
+            if let option {
+                store.addWater(option)
+            }
+        } label: {
+            HStack(spacing: 3) {
+                Text(option?.emoji ?? "💧")
+                    .font(.system(size: 13))
+                Text("+\(label)")
+                    .font(.system(size: 12, weight: .heavy, design: .rounded))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+            }
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 7)
+            .background(
+                Capsule()
+                    .fill(
+                        primary
+                            ? AnyShapeStyle(LinearGradient(
+                                colors: [MayaTheme.aquaPrimary, MayaTheme.aquaDeep],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            ))
+                            : AnyShapeStyle(MayaTheme.watchCard)
+                    )
+                    .overlay(
+                        Capsule()
+                            .strokeBorder(
+                                primary ? Color.clear : MayaTheme.aquaPrimary.opacity(0.45),
+                                lineWidth: 1
+                            )
+                    )
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Section 2: Cute Fruit Menu

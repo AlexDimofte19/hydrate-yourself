@@ -8,6 +8,7 @@ final class NotificationManager: NSObject, ObservableObject {
     @Published var authorizationStatus: UNAuthorizationStatus = .notDetermined
 
     private let categoryId = "HYDRATE_MAYA_REMINDER"
+    private let littleSipActionId = "ACTION_LITTLE_SIP"
     private let drinkGlassActionId = "ACTION_DRINK_GLASS"
     private let excuseActionId = "ACTION_EXCUSE"
     private let snoozeActionId = "ACTION_SNOOZE_15"
@@ -22,9 +23,14 @@ final class NotificationManager: NSObject, ObservableObject {
         let center = UNUserNotificationCenter.current()
         center.delegate = self
 
+        let sipAction = UNNotificationAction(
+            identifier: littleSipActionId,
+            title: "Little sip (25 ml) 💧",
+            options: []
+        )
         let drinkAction = UNNotificationAction(
             identifier: drinkGlassActionId,
-            title: "Drank a glass (200 ml) 💧",
+            title: "Drank a glass (200 ml) 🥛",
             options: []
         )
         let excuseAction = UNNotificationAction(
@@ -40,7 +46,7 @@ final class NotificationManager: NSObject, ObservableObject {
 
         let category = UNNotificationCategory(
             identifier: categoryId,
-            actions: [drinkAction, excuseAction, snoozeAction],
+            actions: [sipAction, drinkAction, excuseAction, snoozeAction],
             intentIdentifiers: [],
             options: [.customDismissAction]
         )
@@ -164,6 +170,10 @@ extension NotificationManager: UNUserNotificationCenterDelegate {
         let actionId = response.actionIdentifier
         await MainActor.run {
             switch actionId {
+            case littleSipActionId:
+                if let sip = WaterOption.all.first(where: { $0.id == "small_sip" }) {
+                    HydrationStore.shared.addWater(sip)
+                }
             case drinkGlassActionId:
                 if let glass = WaterOption.all.first(where: { $0.id == "glass" }) {
                     HydrationStore.shared.addWater(glass)
