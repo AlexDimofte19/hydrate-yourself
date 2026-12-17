@@ -12,6 +12,7 @@ A native **iPhone + Apple Watch** SwiftUI hydration reminder app made for Maya �
   - **Teas 🍵**: Peppermint Tea, Matcha, Chamomile, Berry / Fruit Tea, and Green / Black Tea with **`-` / `+`** cup steppers (200 ml each).
   - **Excuses 😠**: Playful comebacks for *"But I had soup"*, *"I had tea this morning"*, *"Water tastes weird"*, and *"I'm not even thirsty"*.
 - **Encouraging Cute Messages**: Pops up bouncy praise like *"the snacc has been watered 😌"*, *"proud of u"*, *"getting wet in here 😏"*, *"well done beby"*, *"thank u for watering the Maya"*, *"👀 cant wait to see your SUPER HYDRATED face"*, and more.
+- **Phone-Only Weekly Analytics & Mac Export**: Swipe left on the iPhone screen (or tap **📊 Week**) to inspect Maya's last 7 days of hydration habits (7-day bar chart, total liters, daily average, 2L days, source breakdown, favorite tea/fruit), **Export CSV / JSON** straight to your Mac via AirDrop/Share Sheet, and **Refresh Analytics** for a fresh week.
 - **Native Apple Watch Companion App**: Vertical-scroll Watch layout with the animated aqua battery bottle + main **Little Sip 💧 (+25 ml)** bar right under it, followed by clean labeled lists for **Water 💧** (all 4 options), **Fruits 🌿**, **Tea Cups 🍵** (`+/-`), and a shuffled *"Make an excuse 😠"* button synced live with her iPhone via `WatchConnectivity`.
 
 ---

@@ -23,6 +23,7 @@ struct MainHydrationView: View {
     @ObservedObject var store: HydrationStore
     @ObservedObject var notifications: NotificationManager
     @State private var selectedTab: MenuTab = .water
+    @State private var activePage: Int = 0 // 0 = Today's Bottle, 1 = Swipe Left for Last 7 Days Analytics
     @State private var showingSettings = false
 
     private let impactLight = UIImpactFeedbackGenerator(style: .light)
@@ -34,39 +35,60 @@ struct MainHydrationView: View {
             MayaTheme.cozyBackgroundGradient
                 .ignoresSafeArea()
 
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 20) {
-                    headerBar
+            TabView(selection: $activePage) {
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 20) {
+                        headerBar
 
-                    // Hero Battery-Shaped Water Bottle (up to 2.0 L)
-                    bottleCard
+                        // Hero Battery-Shaped Water Bottle (up to 2.0 L)
+                        bottleCard
 
-                    // Cute Menu Selector (Water, Fruits, Teas, Excuses)
-                    menuTabStrip
+                        // Cute Menu Selector (Water, Fruits, Teas, Excuses)
+                        menuTabStrip
 
-                    // Active Menu Content
-                    Group {
-                        switch selectedTab {
-                        case .water:
-                            waterMenuSection
-                        case .fruits:
-                            fruitMenuSection
-                        case .teas:
-                            teaMenuSection
-                        case .excuses:
-                            excuseMenuSection
+                        // Active Menu Content
+                        Group {
+                            switch selectedTab {
+                            case .water:
+                                waterMenuSection
+                            case .fruits:
+                                fruitMenuSection
+                            case .teas:
+                                teaMenuSection
+                            case .excuses:
+                                excuseMenuSection
+                            }
                         }
+                        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: selectedTab)
+
+                        // Today's Hydration Log
+                        todayLogSection
+
+                        // Subtle hint to swipe left for weekly analytics
+                        HStack(spacing: 5) {
+                            Text("swipe left for 7-day stats")
+                                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                            Image(systemName: "arrow.right")
+                                .font(.system(size: 11, weight: .bold))
+                        }
+                        .foregroundStyle(MayaTheme.mutedLeafText.opacity(0.75))
+                        .padding(.top, 4)
+
+                        Spacer(minLength: 28)
                     }
-                    .animation(.spring(response: 0.35, dampingFraction: 0.8), value: selectedTab)
-
-                    // Today's Hydration Log
-                    todayLogSection
-
-                    Spacer(minLength: 28)
+                    .padding(.horizontal, 18)
+                    .padding(.top, 10)
                 }
-                .padding(.horizontal, 18)
-                .padding(.top, 10)
+                .tag(0)
+
+                WeeklyAnalyticsView(store: store) {
+                    withAnimation(.spring(response: 0.38, dampingFraction: 0.84)) {
+                        activePage = 0
+                    }
+                }
+                .tag(1)
             }
+            .tabViewStyle(.page(indexDisplayMode: .never))
 
             // Floating Encouraging Cute Message Toast
             if let toast = store.activeToast {
@@ -88,7 +110,7 @@ struct MainHydrationView: View {
     // MARK: - Header
 
     private var headerBar: some View {
-        HStack(alignment: .center) {
+        HStack(alignment: .center, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(spacing: 6) {
                     Text("hi Maya")
@@ -97,24 +119,34 @@ struct MainHydrationView: View {
                     Text("🪴")
                         .font(.system(size: 24))
                 }
-                Text("daily goal: 2.0 L • water the snacc")
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                Text("daily goal: 2.0 L • swipe left for week")
+                    .font(.system(size: 12, weight: .semibold, design: .rounded))
                     .foregroundStyle(MayaTheme.mutedLeafText)
             }
 
             Spacer()
 
-            if store.streakDays > 0 {
+            Button {
+                impactLight.impactOccurred()
+                withAnimation(.spring(response: 0.38, dampingFraction: 0.84)) {
+                    activePage = 1
+                }
+            } label: {
                 HStack(spacing: 4) {
-                    Text("🌿")
-                    Text("\(store.streakDays)d")
-                        .font(.system(size: 13, weight: .bold, design: .rounded))
+                    Text("📊")
+                        .font(.system(size: 13))
+                    Text("Week")
+                        .font(.system(size: 12, weight: .bold, design: .rounded))
                         .foregroundStyle(MayaTheme.forestText)
                 }
                 .padding(.horizontal, 10)
-                .padding(.vertical, 7)
-                .background(Capsule().fill(MayaTheme.sageLight))
+                .padding(.vertical, 8)
+                .background(
+                    Capsule()
+                        .fill(MayaTheme.sageLight)
+                )
             }
+            .buttonStyle(.plain)
 
             Button {
                 impactLight.impactOccurred()

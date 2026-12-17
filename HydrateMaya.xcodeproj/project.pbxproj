@@ -24,6 +24,7 @@
 		C995B15A7066A0071B8CEE0E /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF64C0B9CC517025277342A /* SplashScreenView.swift */; };
 		E2CA71433D6F7C7A15E6D5BD /* MainHydrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */; };
 		64E2B74C247A7BB731B56740 /* SettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */; };
+		CA9EB04EF9840C971345486B /* WeeklyAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F95D1AEAC23B8E53A27FE80 /* WeeklyAnalyticsView.swift */; };
 		75388BE33B1A794872213010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1D829359F5C1D9094670516 /* Assets.xcassets */; };
 		0E53F6B844E4554BEC9B4976 /* HydrateMayaWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DF740BFAAA514F2AB227F49 /* HydrateMayaWatchApp.swift */; };
 		CBDD3FFDC496A8642E12F506 /* WatchContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E42E747D5DA979B27179BC0 /* WatchContentView.swift */; };
@@ -67,6 +68,7 @@
 		4EF64C0B9CC517025277342A /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenView.swift; sourceTree = "<group>"; };
 		5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainHydrationView.swift; sourceTree = "<group>"; };
 		2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheetView.swift; sourceTree = "<group>"; };
+		4F95D1AEAC23B8E53A27FE80 /* WeeklyAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeeklyAnalyticsView.swift; sourceTree = "<group>"; };
 		A1D829359F5C1D9094670516 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2D2913F1F4F0345C1D9457D6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8DF740BFAAA514F2AB227F49 /* HydrateMayaWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HydrateMayaWatchApp.swift; sourceTree = "<group>"; };
@@ -135,6 +137,7 @@
 				4EF64C0B9CC517025277342A /* SplashScreenView.swift */,
 				5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */,
 				2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */,
+				4F95D1AEAC23B8E53A27FE80 /* WeeklyAnalyticsView.swift */,
 				A1D829359F5C1D9094670516 /* Assets.xcassets */,
 				2D2913F1F4F0345C1D9457D6 /* Info.plist */,
 			);
@@ -259,6 +262,7 @@
 				C995B15A7066A0071B8CEE0E /* SplashScreenView.swift in Sources */,
 				E2CA71433D6F7C7A15E6D5BD /* MainHydrationView.swift in Sources */,
 				64E2B74C247A7BB731B56740 /* SettingsSheetView.swift in Sources */,
+				CA9EB04EF9840C971345486B /* WeeklyAnalyticsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -160,11 +160,94 @@ struct HydrationDayRecord: Codable, Equatable {
         entries.filter { $0.category == .tea }.count
     }
 
+    var waterMl: Int {
+        entries.filter { $0.category == .water }.reduce(0) { $0 + $1.ml }
+    }
+
+    var fruitMl: Int {
+        entries.filter { $0.category == .fruit }.reduce(0) { $0 + $1.ml }
+    }
+
+    var teaMl: Int {
+        entries.filter { $0.category == .tea }.reduce(0) { $0 + $1.ml }
+    }
+
+    var excuseCount: Int {
+        entries.filter { $0.category == .excuse }.count
+    }
+
+    var metGoal: Bool {
+        totalMl >= Self.dailyGoalMl
+    }
+
     static func todayKey(for date: Date = Date()) -> String {
         let formatter = DateFormatter()
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.timeZone = .current
         formatter.dateFormat = "yyyy-MM-dd"
         return formatter.string(from: date)
+    }
+}
+
+struct DailyAnalyticsPoint: Identifiable, Equatable {
+    let id: String // yyyy-MM-dd
+    let date: Date
+    let weekdayShort: String
+    let isToday: Bool
+    let totalMl: Int
+    let waterMl: Int
+    let fruitMl: Int
+    let teaMl: Int
+    let fruitCount: Int
+    let teaCount: Int
+    let excuseCount: Int
+    let entries: [HydrationEntry]
+
+    var progress: Double {
+        min(1.0, Double(totalMl) / Double(HydrationDayRecord.dailyGoalMl))
+    }
+
+    var metGoal: Bool {
+        totalMl >= HydrationDayRecord.dailyGoalMl
+    }
+
+    var litersFormatted: String {
+        String(format: "%.2f L", Double(totalMl) / 1000.0)
+    }
+}
+
+struct WeeklyAnalyticsSummary: Equatable {
+    let days: [DailyAnalyticsPoint]
+
+    var totalMl: Int { days.reduce(0) { $0 + $1.totalMl } }
+    var waterMl: Int { days.reduce(0) { $0 + $1.waterMl } }
+    var fruitMl: Int { days.reduce(0) { $0 + $1.fruitMl } }
+    var teaMl: Int { days.reduce(0) { $0 + $1.teaMl } }
+    var totalFruits: Int { days.reduce(0) { $0 + $1.fruitCount } }
+    var totalTeas: Int { days.reduce(0) { $0 + $1.teaCount } }
+    var totalExcuses: Int { days.reduce(0) { $0 + $1.excuseCount } }
+    var goalDaysHit: Int { days.filter(\.metGoal).count }
+    var dailyAverageMl: Int { days.isEmpty ? 0 : totalMl / days.count }
+
+    var totalLitersFormatted: String {
+        String(format: "%.2f L", Double(totalMl) / 1000.0)
+    }
+
+    var averageLitersFormatted: String {
+        String(format: "%.2f L", Double(dailyAverageMl) / 1000.0)
+    }
+
+    var favoriteTea: String? {
+        let teaEntries = days.flatMap(\.entries).filter { $0.category == .tea }
+        guard !teaEntries.isEmpty else { return nil }
+        let grouped = Dictionary(grouping: teaEntries, by: \.title)
+        return grouped.max(by: { $0.value.count < $1.value.count })?.key
+    }
+
+    var favoriteFruit: String? {
+        let fruitEntries = days.flatMap(\.entries).filter { $0.category == .fruit }
+        guard !fruitEntries.isEmpty else { return nil }
+        let grouped = Dictionary(grouping: fruitEntries, by: \.title)
+        return grouped.max(by: { $0.value.count < $1.value.count })?.key
     }
 }

@@ -15,6 +15,7 @@ final class HydrationStore: ObservableObject {
     static let shared = HydrationStore()
 
     @Published var todayRecord: HydrationDayRecord
+    @Published private(set) var dailyHistory: [String: HydrationDayRecord] = [:]
     @Published var activeToast: FeedbackToast?
     @Published var isShowingSplash: Bool = true
     @Published var remindersEnabled: Bool {
@@ -37,6 +38,7 @@ final class HydrationStore: ObservableObject {
 
     private enum Keys {
         static let todayRecord = "hydrate_maya_today_record_v1"
+        static let dailyHistory = "hydrate_maya_daily_history_v1"
         static let remindersEnabled = "hydrate_maya_reminders_enabled_v1"
         static let reminderStartHour = "hydrate_maya_start_hour_v1"
         static let reminderEndHour = "hydrate_maya_end_hour_v1"
@@ -46,12 +48,32 @@ final class HydrationStore: ObservableObject {
 
     private init() {
         let todayKey = HydrationDayRecord.todayKey()
+
+        var loadedHistory: [String: HydrationDayRecord] = [:]
+        if let historyData = defaults.data(forKey: Keys.dailyHistory),
+           let decoded = try? JSONDecoder().decode([String: HydrationDayRecord].self, from: historyData) {
+            loadedHistory = decoded
+        }
+
         if let data = defaults.data(forKey: Keys.todayRecord),
-           let saved = try? JSONDecoder().decode(HydrationDayRecord.self, from: data),
-           saved.dateKey == todayKey {
-            self.todayRecord = saved
+           let saved = try? JSONDecoder().decode(HydrationDayRecord.self, from: data) {
+            // Preserve previous day's record in history if the day rolled over while closed
+            loadedHistory[saved.dateKey] = saved
+            if saved.dateKey == todayKey {
+                self.todayRecord = saved
+            } else {
+                self.todayRecord = HydrationDayRecord(dateKey: todayKey, entries: [], updatedAt: Date())
+            }
+        } else if let savedToday = loadedHistory[todayKey] {
+            self.todayRecord = savedToday
         } else {
             self.todayRecord = HydrationDayRecord(dateKey: todayKey, entries: [], updatedAt: Date())
+        }
+
+        loadedHistory[todayKey] = self.todayRecord
+        self.dailyHistory = loadedHistory
+        if let encodedHistory = try? JSONEncoder().encode(loadedHistory) {
+            defaults.set(encodedHistory, forKey: Keys.dailyHistory)
         }
 
         if defaults.object(forKey: Keys.remindersEnabled) == nil {
@@ -350,7 +372,161 @@ final class HydrationStore: ObservableObject {
         }
     }
 
+    // MARK: - Weekly Analytics & Export
+
+    var weeklyAnalytics: WeeklyAnalyticsSummary {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        let todayKey = HydrationDayRecord.todayKey(for: today)
+
+        let weekdayFormatter = DateFormatter()
+        weekdayFormatter.calendar = calendar
+        weekdayFormatter.timeZone = .current
+        weekdayFormatter.dateFormat = "EEE"
+
+        var points: [DailyAnalyticsPoint] = []
+        for offset in stride(from: -6, through: 0, by: 1) {
+            guard let date = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
+            let key = HydrationDayRecord.todayKey(for: date)
+            let record = (key == todayKey) ? todayRecord : dailyHistory[key]
+            let entries = record?.entries ?? []
+            let totalMl = record?.totalMl ?? 0
+            let waterMl = record?.waterMl ?? 0
+            let fruitMl = record?.fruitMl ?? 0
+            let teaMl = record?.teaMl ?? 0
+            let fruitCount = entries.filter { $0.category == .fruit }.count
+            let teaCount = entries.filter { $0.category == .tea }.count
+            let excuseCount = entries.filter { $0.category == .excuse }.count
+
+            points.append(DailyAnalyticsPoint(
+                id: key,
+                date: date,
+                weekdayShort: weekdayFormatter.string(from: date),
+                isToday: key == todayKey,
+                totalMl: totalMl,
+                waterMl: waterMl,
+                fruitMl: fruitMl,
+                teaMl: teaMl,
+                fruitCount: fruitCount,
+                teaCount: teaCount,
+                excuseCount: excuseCount,
+                entries: entries
+            ))
+        }
+        return WeeklyAnalyticsSummary(days: points)
+    }
+
+    func exportWeeklyCSVFile() -> URL? {
+        let summary = weeklyAnalytics
+        let todayKey = HydrationDayRecord.todayKey()
+        let timeFormatter = DateFormatter()
+        timeFormatter.timeStyle = .short
+
+        var lines: [String] = [
+            "Date,Weekday,Total_ml,Total_L,Goal_2L_Met,Water_ml,Fruit_ml,Tea_ml,Fruits_Count,Tea_Cups,Excuses,Entries"
+        ]
+
+        for day in summary.days {
+            let entrySummary = day.entries
+                .map { "\(timeFormatter.string(from: $0.timestamp)) \($0.title) (+\($0.ml)ml)" }
+                .joined(separator: " | ")
+                .replacingOccurrences(of: "\"", with: "\"\"")
+
+            let row = [
+                day.id,
+                day.weekdayShort,
+                "\(day.totalMl)",
+                String(format: "%.2f", Double(day.totalMl) / 1000.0),
+                day.metGoal ? "Yes" : "No",
+                "\(day.waterMl)",
+                "\(day.fruitMl)",
+                "\(day.teaMl)",
+                "\(day.fruitCount)",
+                "\(day.teaCount)",
+                "\(day.excuseCount)",
+                "\"\(entrySummary)\""
+            ].joined(separator: ",")
+            lines.append(row)
+        }
+
+        let csvString = lines.joined(separator: "\n")
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("HydrateMaya_Weekly_\(todayKey).csv")
+        do {
+            try csvString.write(to: url, atomically: true, encoding: .utf8)
+            return url
+        } catch {
+            return nil
+        }
+    }
+
+    func exportWeeklyJSONFile() -> URL? {
+        struct ExportPayload: Codable {
+            let exportedAt: Date
+            let dailyGoalMl: Int
+            let days: [HydrationDayRecord]
+        }
+
+        let summary = weeklyAnalytics
+        let todayKey = HydrationDayRecord.todayKey()
+        let records: [HydrationDayRecord] = summary.days.map { day in
+            if day.isToday {
+                return todayRecord
+            }
+            return dailyHistory[day.id] ?? HydrationDayRecord(dateKey: day.id, entries: [], updatedAt: day.date)
+        }
+
+        let payload = ExportPayload(
+            exportedAt: Date(),
+            dailyGoalMl: HydrationDayRecord.dailyGoalMl,
+            days: records
+        )
+
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+
+        let url = FileManager.default.temporaryDirectory
+            .appendingPathComponent("HydrateMaya_Weekly_\(todayKey).json")
+        do {
+            let data = try encoder.encode(payload)
+            try data.write(to: url, options: .atomic)
+            return url
+        } catch {
+            return nil
+        }
+    }
+
+    /// Clears saved weekly analytics after Alex downloads them to his Mac.
+    func refreshAnalytics(includeToday: Bool) {
+        let todayKey = HydrationDayRecord.todayKey()
+        if includeToday {
+            todayRecord = HydrationDayRecord(dateKey: todayKey, entries: [], updatedAt: Date())
+            dailyHistory = [todayKey: todayRecord]
+            persist(syncToPeer: true)
+        } else {
+            dailyHistory = [todayKey: todayRecord]
+            persistHistoryOnly()
+        }
+        showToast(
+            message: includeToday ? "weekly analytics & today's bottle refreshed ✨" : "past week analytics cleared for a fresh week ✨",
+            deltaText: "refreshed",
+            emoji: "📊",
+            isExcuse: false,
+            isCelebration: false
+        )
+    }
+
+    private func persistHistoryOnly() {
+        if let encodedHistory = try? JSONEncoder().encode(dailyHistory) {
+            defaults.set(encodedHistory, forKey: Keys.dailyHistory)
+        }
+    }
+
     private func persist(syncToPeer: Bool) {
+        dailyHistory[todayRecord.dateKey] = todayRecord
+        persistHistoryOnly()
+
         if let encoded = try? JSONEncoder().encode(todayRecord) {
             defaults.set(encoded, forKey: Keys.todayRecord)
             if syncToPeer {
