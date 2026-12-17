@@ -21,7 +21,7 @@
 		FF0945A7E022D97CF6670A42 /* BatteryBottleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30452D679BC9CCB1F8A58C57 /* BatteryBottleView.swift */; };
 		C6AD89959DF3F149B7088E2F /* HydrateMayaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F5AB7BFAC94F3CEE0469B8F /* HydrateMayaApp.swift */; };
 		254F314D96E81E40C520F603 /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99ED115832D27959888FFD8 /* NotificationManager.swift */; };
-		C995B15A7066A0071B8CEE0E /* NamePrankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF64C0B9CC517025277342A /* NamePrankView.swift */; };
+		C995B15A7066A0071B8CEE0E /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF64C0B9CC517025277342A /* SplashScreenView.swift */; };
 		E2CA71433D6F7C7A15E6D5BD /* MainHydrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */; };
 		64E2B74C247A7BB731B56740 /* SettingsSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */; };
 		75388BE33B1A794872213010 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1D829359F5C1D9094670516 /* Assets.xcassets */; };
@@ -64,7 +64,7 @@
 		30452D679BC9CCB1F8A58C57 /* BatteryBottleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryBottleView.swift; sourceTree = "<group>"; };
 		6F5AB7BFAC94F3CEE0469B8F /* HydrateMayaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HydrateMayaApp.swift; sourceTree = "<group>"; };
 		A99ED115832D27959888FFD8 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
-		4EF64C0B9CC517025277342A /* NamePrankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NamePrankView.swift; sourceTree = "<group>"; };
+		4EF64C0B9CC517025277342A /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenView.swift; sourceTree = "<group>"; };
 		5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainHydrationView.swift; sourceTree = "<group>"; };
 		2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsSheetView.swift; sourceTree = "<group>"; };
 		A1D829359F5C1D9094670516 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -132,7 +132,7 @@
 			children = (
 				6F5AB7BFAC94F3CEE0469B8F /* HydrateMayaApp.swift */,
 				A99ED115832D27959888FFD8 /* NotificationManager.swift */,
-				4EF64C0B9CC517025277342A /* NamePrankView.swift */,
+				4EF64C0B9CC517025277342A /* SplashScreenView.swift */,
 				5AA9B05C4DA8AF6207500705 /* MainHydrationView.swift */,
 				2D6D69282F7C37FA411F524F /* SettingsSheetView.swift */,
 				A1D829359F5C1D9094670516 /* Assets.xcassets */,
@@ -256,7 +256,7 @@
 				17B63B73238569B5D306A9CC /* BatteryBottleView.swift in Sources */,
 				C6AD89959DF3F149B7088E2F /* HydrateMayaApp.swift in Sources */,
 				254F314D96E81E40C520F603 /* NotificationManager.swift in Sources */,
-				C995B15A7066A0071B8CEE0E /* NamePrankView.swift in Sources */,
+				C995B15A7066A0071B8CEE0E /* SplashScreenView.swift in Sources */,
 				E2CA71433D6F7C7A15E6D5BD /* MainHydrationView.swift in Sources */,
 				64E2B74C247A7BB731B56740 /* SettingsSheetView.swift in Sources */,
 			);

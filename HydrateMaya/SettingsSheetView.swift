@@ -74,12 +74,12 @@ struct SettingsSheetView: View {
                         Button {
                             dismiss()
                             DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-                                withAnimation(.spring()) {
-                                    store.hasCompletedNamePrank = false
+                                withAnimation(.easeInOut(duration: 0.3)) {
+                                    store.isShowingSplash = true
                                 }
                             }
                         } label: {
-                            Label("Replay \"just joking, i know you're Maya\" Intro", systemImage: "sparkles")
+                            Label("Replay Loading Screen", systemImage: "sparkles")
                                 .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 .foregroundStyle(MayaTheme.forestText)
                         }

@@ -3,7 +3,7 @@
 A native **iPhone + Apple Watch** SwiftUI hydration reminder app made for Maya — 100% local, zero servers, zero hosting, and packed with cozy plant-mom aesthetics, playful cartoon aqua animations, and affectionate roasts for soup/tea excuses.
 
 ## Features
-- **Starting Screen Prank**: Asks for her name, stops 2 letters after she starts typing, and pops up **"just joking, i know you're Maya"** 😌
+- **Personalized Loading Screen**: Opens with a cozy temporary **"Hydrate Maya"** splash screen (*"made for the cutest slightly dehydrated plant mom that really needs to hydrate more"*) and animated aqua loading bar before gliding into her bottle.
 - **Big 2.0 L Battery-Shaped Water Bottle**: Animated cartoon aqua waves, rising bubbles, measurement ticks (`0.5L`–`2.0L`), botanical sage leaves, and an expressive face that reacts as the bottle fills up.
 - **Offline Hourly Reminders (10:00 AM – 10:00 PM)**: Scheduled locally with `UNUserNotificationCenter` — works completely offline in the background and mirrors automatically to her **Apple Watch** with interactive Watch buttons (*"Drank a glass (200 ml) 💧"*, *"But I had soup 🍲"*, *"In 15 mins 🙈"*).
 - **Cute Logging Menu**:

@@ -16,9 +16,7 @@ final class HydrationStore: ObservableObject {
 
     @Published var todayRecord: HydrationDayRecord
     @Published var activeToast: FeedbackToast?
-    @Published var hasCompletedNamePrank: Bool {
-        didSet { defaults.set(hasCompletedNamePrank, forKey: Keys.hasCompletedPrank) }
-    }
+    @Published var isShowingSplash: Bool = true
     @Published var remindersEnabled: Bool {
         didSet { defaults.set(remindersEnabled, forKey: Keys.remindersEnabled) }
     }
@@ -37,7 +35,6 @@ final class HydrationStore: ObservableObject {
 
     private enum Keys {
         static let todayRecord = "hydrate_maya_today_record_v1"
-        static let hasCompletedPrank = "hydrate_maya_prank_done_v1"
         static let remindersEnabled = "hydrate_maya_reminders_enabled_v1"
         static let reminderStartHour = "hydrate_maya_start_hour_v1"
         static let reminderEndHour = "hydrate_maya_end_hour_v1"
@@ -54,8 +51,6 @@ final class HydrationStore: ObservableObject {
         } else {
             self.todayRecord = HydrationDayRecord(dateKey: todayKey, entries: [], updatedAt: Date())
         }
-
-        self.hasCompletedNamePrank = defaults.bool(forKey: Keys.hasCompletedPrank)
 
         if defaults.object(forKey: Keys.remindersEnabled) == nil {
             self.remindersEnabled = true

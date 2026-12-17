@@ -13,11 +13,25 @@ struct HydrateMayaApp: App {
 
     var body: some Scene {
         WindowGroup {
-            Group {
-                if store.hasCompletedNamePrank {
-                    MainHydrationView(store: store, notifications: notifications)
-                } else {
-                    NamePrankView(store: store)
+            ZStack {
+                MainHydrationView(store: store, notifications: notifications)
+
+                if store.isShowingSplash {
+                    SplashScreenView {
+                        withAnimation(.easeInOut(duration: 0.45)) {
+                            store.isShowingSplash = false
+                        }
+                        Task {
+                            await notifications.refreshAuthorizationStatus()
+                            if notifications.authorizationStatus == .notDetermined {
+                                _ = await notifications.requestPermissionAndSchedule()
+                            } else if notifications.authorizationStatus == .authorized {
+                                await notifications.rescheduleHourlyReminders()
+                            }
+                        }
+                    }
+                    .transition(.opacity)
+                    .zIndex(20)
                 }
             }
             .preferredColorScheme(.light)
