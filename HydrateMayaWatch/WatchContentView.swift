@@ -9,21 +9,28 @@ struct WatchContentView: View {
         ZStack {
             ScrollView {
                 VStack(spacing: 12) {
-                    // Section 1: Battery Bottle + Quick Water
+                    // Section 1: Battery Bottle + main Little Sip bar right under it
                     bottleSection
 
                     Divider()
                         .overlay(MayaTheme.sagePrimary.opacity(0.35))
                         .padding(.horizontal, 6)
 
-                    // Section 2: Scroll down for Fruits
+                    // Section 2: All 4 Water options in a list matching Fruits & Teas
+                    waterSection
+
+                    Divider()
+                        .overlay(MayaTheme.sagePrimary.opacity(0.35))
+                        .padding(.horizontal, 6)
+
+                    // Section 3: Fruits list
                     fruitSection
 
                     Divider()
                         .overlay(MayaTheme.sagePrimary.opacity(0.35))
                         .padding(.horizontal, 6)
 
-                    // Section 3: Scroll again for Teas (+/-) & Soup Excuse
+                    // Section 4: Teas (+/-) & Excuse button
                     teaAndExcuseSection
                 }
                 .padding(.horizontal, 4)
@@ -39,7 +46,7 @@ struct WatchContentView: View {
         }
     }
 
-    // MARK: - Section 1: Battery Bottle + Quick Sip
+    // MARK: - Section 1: Battery Bottle + Little Sip Hero Bar
 
     private var bottleSection: some View {
         VStack(spacing: 8) {
@@ -49,70 +56,87 @@ struct WatchContentView: View {
                 isCompact: true
             )
 
-            // Quick tap row: Little Sip (💧 25 ml) & Glass (🥛 200 ml)
-            HStack(spacing: 6) {
-                watchWaterPill(optionId: "small_sip", label: "25 ml", primary: false)
-                watchWaterPill(optionId: "glass", label: "200 ml", primary: true)
+            // Main quick bar right under the bottle: Little Sip (💧 +25 ml)
+            Button {
+                WKInterfaceDevice.current().play(.success)
+                if let sip = WaterOption.all.first(where: { $0.id == "small_sip" }) {
+                    store.addWater(sip)
+                }
+            } label: {
+                HStack(spacing: 5) {
+                    Text("💧")
+                        .font(.system(size: 14))
+                    Text("Little Sip")
+                        .font(.system(size: 13, weight: .heavy, design: .rounded))
+                    Text("(+25 ml)")
+                        .font(.system(size: 11, weight: .bold, design: .rounded))
+                        .foregroundStyle(MayaTheme.aquaFoam)
+                }
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 8)
+                .background(
+                    Capsule()
+                        .fill(
+                            LinearGradient(
+                                colors: [MayaTheme.aquaPrimary, MayaTheme.aquaDeep],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                )
             }
+            .buttonStyle(.plain)
             .padding(.horizontal, 2)
 
-            // Secondary row: Half a Glass (🫧 100 ml) & Full Bottle (🧴 500 ml)
-            HStack(spacing: 6) {
-                watchWaterPill(optionId: "half_glass", label: "100 ml", primary: false)
-                watchWaterPill(optionId: "bottle", label: "500 ml", primary: false)
-            }
-            .padding(.horizontal, 2)
-
-            Text("scroll for fruits & tea ↓")
+            Text("scroll for more ↓")
                 .font(.system(size: 10, weight: .semibold, design: .rounded))
                 .foregroundStyle(MayaTheme.sageLight.opacity(0.75))
         }
         .padding(.top, 2)
     }
 
-    private func watchWaterPill(optionId: String, label: String, primary: Bool) -> some View {
-        let option = WaterOption.all.first(where: { $0.id == optionId })
-        return Button {
-            WKInterfaceDevice.current().play(.success)
-            if let option {
-                store.addWater(option)
-            }
-        } label: {
-            HStack(spacing: 3) {
-                Text(option?.emoji ?? "💧")
-                    .font(.system(size: 13))
-                Text("+\(label)")
-                    .font(.system(size: 12, weight: .heavy, design: .rounded))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            .foregroundStyle(.white)
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 7)
-            .background(
-                Capsule()
-                    .fill(
-                        primary
-                            ? AnyShapeStyle(LinearGradient(
-                                colors: [MayaTheme.aquaPrimary, MayaTheme.aquaDeep],
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            ))
-                            : AnyShapeStyle(MayaTheme.watchCard)
+    // MARK: - Section 2: Water List (matching Fruits & Teas)
+
+    private var waterSection: some View {
+        VStack(spacing: 6) {
+            Text("Water 💧")
+                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .foregroundStyle(MayaTheme.sageLight)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 4)
+
+            ForEach(WaterOption.all) { option in
+                Button {
+                    WKInterfaceDevice.current().play(.success)
+                    store.addWater(option)
+                } label: {
+                    HStack(spacing: 8) {
+                        Text(option.emoji)
+                            .font(.system(size: 20))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(option.name)
+                                .font(.system(size: 13, weight: .bold, design: .rounded))
+                                .foregroundStyle(.white)
+                            Text("+\(option.ml) ml")
+                                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                                .foregroundStyle(MayaTheme.aquaLight)
+                        }
+                        Spacer()
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 8)
+                    .background(
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .fill(MayaTheme.watchCard)
                     )
-                    .overlay(
-                        Capsule()
-                            .strokeBorder(
-                                primary ? Color.clear : MayaTheme.aquaPrimary.opacity(0.45),
-                                lineWidth: 1
-                            )
-                    )
-            )
+                }
+                .buttonStyle(.plain)
+            }
         }
-        .buttonStyle(.plain)
     }
 
-    // MARK: - Section 2: Cute Fruit Menu
+    // MARK: - Section 3: Cute Fruit Menu
 
     private var fruitSection: some View {
         VStack(spacing: 6) {
@@ -152,7 +176,7 @@ struct WatchContentView: View {
         }
     }
 
-    // MARK: - Section 3: Tea (+/-) & Soup Excuse
+    // MARK: - Section 4: Tea (+/-) & Shuffled Excuse
 
     private var teaAndExcuseSection: some View {
         VStack(spacing: 7) {

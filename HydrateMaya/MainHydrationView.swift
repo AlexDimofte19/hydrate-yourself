@@ -244,104 +244,35 @@ struct MainHydrationView: View {
     // MARK: - Water Menu
 
     private var waterMenuSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            // Quick tap card: Little Sip (💧 25 ml) & Glass of Water (🥛 200 ml)
-            HStack(spacing: 10) {
-                Button {
-                    impactLight.impactOccurred()
-                    if let sip = WaterOption.all.first(where: { $0.id == "small_sip" }) {
-                        store.addWater(sip)
-                    }
-                } label: {
-                    HStack(spacing: 6) {
-                        Text("💧")
-                            .font(.system(size: 18))
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text("Little Sip")
-                                .font(.system(size: 14, weight: .bold, design: .rounded))
-                                .foregroundStyle(MayaTheme.forestText)
-                            Text("+25 ml")
-                                .font(.system(size: 11, weight: .heavy, design: .rounded))
-                                .foregroundStyle(MayaTheme.aquaDeep)
-                        }
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .padding(.horizontal, 10)
-                    .background(cardBackground(highlight: true))
-                }
-                .buttonStyle(.plain)
-
+        // 2x2 grid of cute water sizes
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+            ForEach(WaterOption.all) { option in
                 Button {
                     impactMedium.impactOccurred()
-                    if let glass = WaterOption.all.first(where: { $0.id == "glass" }) {
-                        store.addWater(glass)
-                    }
+                    store.addWater(option)
                 } label: {
-                    HStack(spacing: 6) {
-                        Text("🥛")
-                            .font(.system(size: 18))
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text("Glass")
-                                .font(.system(size: 14, weight: .bold, design: .rounded))
-                                .foregroundStyle(.white)
-                            Text("+200 ml")
-                                .font(.system(size: 11, weight: .heavy, design: .rounded))
-                                .foregroundStyle(MayaTheme.aquaFoam)
-                        }
+                    VStack(spacing: 6) {
+                        Text(option.emoji)
+                            .font(.system(size: 32))
+                        Text(option.name)
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundStyle(MayaTheme.forestText)
+                        Text(option.subtitle)
+                            .font(.system(size: 11, weight: .medium, design: .rounded))
+                            .foregroundStyle(MayaTheme.mutedLeafText)
+                        Text("+\(option.ml) ml")
+                            .font(.system(size: 12, weight: .heavy, design: .rounded))
+                            .foregroundStyle(MayaTheme.aquaDeep)
+                            .padding(.horizontal, 10)
+                            .padding(.vertical, 4)
+                            .background(Capsule().fill(MayaTheme.aquaFoam))
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .padding(.horizontal, 10)
-                    .background(
-                        RoundedRectangle(cornerRadius: 20, style: .continuous)
-                            .fill(
-                                LinearGradient(
-                                    colors: [MayaTheme.aquaPrimary, MayaTheme.aquaDeep],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                    )
+                    .padding(.vertical, 14)
+                    .padding(.horizontal, 8)
+                    .background(cardBackground())
                 }
                 .buttonStyle(.plain)
-
-                stepperButton(symbol: "minus", disabled: store.todayRecord.glassCount == 0) {
-                    impactLight.impactOccurred()
-                    store.removeLastWater()
-                }
-            }
-
-            // 2x2 grid of cute water sizes
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-                ForEach(WaterOption.all) { option in
-                    Button {
-                        impactMedium.impactOccurred()
-                        store.addWater(option)
-                    } label: {
-                        VStack(spacing: 6) {
-                            Text(option.emoji)
-                                .font(.system(size: 32))
-                            Text(option.name)
-                                .font(.system(size: 15, weight: .bold, design: .rounded))
-                                .foregroundStyle(MayaTheme.forestText)
-                            Text(option.subtitle)
-                                .font(.system(size: 11, weight: .medium, design: .rounded))
-                                .foregroundStyle(MayaTheme.mutedLeafText)
-                            Text("+\(option.ml) ml")
-                                .font(.system(size: 12, weight: .heavy, design: .rounded))
-                                .foregroundStyle(MayaTheme.aquaDeep)
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 4)
-                                .background(Capsule().fill(MayaTheme.aquaFoam))
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
-                        .padding(.horizontal, 8)
-                        .background(cardBackground())
-                    }
-                    .buttonStyle(.plain)
-                }
             }
         }
     }

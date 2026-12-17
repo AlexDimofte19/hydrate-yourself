@@ -7,12 +7,12 @@ A native **iPhone + Apple Watch** SwiftUI hydration reminder app made for Maya �
 - **Big 2.0 L Battery-Shaped Water Bottle**: Animated cartoon aqua waves, rising bubbles, measurement ticks (`0.5L`–`2.0L`), botanical sage leaves, and an expressive face that reacts as the bottle fills up.
 - **Offline Hourly Reminders (10:00 AM – 10:00 PM)**: Scheduled locally with `UNUserNotificationCenter` — works completely offline in the background and mirrors automatically to her **Apple Watch** with interactive Watch buttons (*"Little sip (25 ml) 💧"*, *"Drank a glass (200 ml) 🥛"*, *"Make an excuse 😠"* — shuffles through all excuses!, *"In 15 mins 🙈"*).
 - **Cute Logging Menu**:
-  - **Water 💧**: Quick **Little Sip 💧 (25 ml)** & **Glass 🥛 (200 ml)** buttons plus all 4 options: Little Sip 💧 (25 ml), Half a Glass 🫧 (100 ml), Glass of Water 🥛 (200 ml), Full Bottle 🧴 (500 ml).
+  - **Water 💧**: Little Sip 💧 (25 ml), Half a Glass 🫧 (100 ml), Glass of Water 🥛 (200 ml), Full Bottle 🧴 (500 ml).
   - **Fruits 🥭**: Apple (156 ml), Banana (89 ml), Dragonfruit (168 ml), Mango (172 ml), Kiwi (63 ml).
   - **Teas 🍵**: Peppermint Tea, Matcha, Chamomile, Berry / Fruit Tea, and Green / Black Tea with **`-` / `+`** cup steppers (200 ml each).
   - **Excuses 😠**: Playful comebacks for *"But I had soup"*, *"I had tea this morning"*, *"Water tastes weird"*, and *"I'm not even thirsty"*.
 - **Encouraging Cute Messages**: Pops up bouncy praise like *"the snacc has been watered 😌"*, *"proud of u"*, *"getting wet in here 😏"*, *"well done beby"*, *"thank u for watering the Maya"*, *"👀 cant wait to see your SUPER HYDRATED face"*, and more.
-- **Native Apple Watch Companion App**: Vertical-scroll Watch layout showing the animated aqua battery bottle, quick **Little Sip 💧 (+25 ml)** & **Glass 🥛 (+200 ml)** plus scrollable **Half a Glass 🫧 (+100 ml)** & **Full Bottle 🧴 (+500 ml)**, fruit list, tea `+/-` steppers, and a shuffled *"Make an excuse 😠"* button synced live with her iPhone via `WatchConnectivity`.
+- **Native Apple Watch Companion App**: Vertical-scroll Watch layout with the animated aqua battery bottle + main **Little Sip 💧 (+25 ml)** bar right under it, followed by clean labeled lists for **Water 💧** (all 4 options), **Fruits 🌿**, **Tea Cups 🍵** (`+/-`), and a shuffled *"Make an excuse 😠"* button synced live with her iPhone via `WatchConnectivity`.
 
 ---
 
