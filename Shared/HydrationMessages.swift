@@ -12,7 +12,6 @@ enum HydrationMessages {
 
         // Extra playful, cozy, Maya-personalized reminders
         "reminder: soup does NOT count as your daily water intake 🍲👀",
-        "one cup of tea this morning is not a personality trait, drink water pls 🍵💧",
         "breaking news: local cutie dangerously close to turning into a cactus 🌵",
         "you are basically a houseplant with complicated emotions. water yourself 🪴💧",
         "yes water has no taste, yes you still have to drink it 😌💧",
@@ -34,7 +33,6 @@ enum HydrationMessages {
         "breaking news: local houseplant threatens to move out unless Maya drinks water 🪴🧳",
         "PSA: your brain is literally a tiny wet sponge and right now it's looking crispy 🧠🧽💧",
         "scientists baffled as gorgeous woman attempts to survive on 1 cup of tea and sheer audacity 🍵🔍",
-        "breaking: soup officially ruled NOT a beverage by the International Hydration Court ⚖️🍲",
         "hello this is your kidneys calling ☎️ we'd like to schedule a brief water meeting 💧",
         "emergency broadcast: the snacc is drying out!! deploy 200 ml immediately 🚨😌💦",
         "fun fact: humans are 70% water, Maya is currently polling at 12% and a mango 🥭📉",
